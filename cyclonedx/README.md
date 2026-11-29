@@ -28,19 +28,26 @@ a newer commit, change `SPEC_COMMIT` in `build-schema.sh` and run it; re-pin whe
 
 ## Required elements
 
-The profile is CycloneDX 2.0 plus rules that require everything the library format requires:
+The profile is CycloneDX 2.0 plus rules that every TM-BOM must meet:
 
 - exactly one blueprint, with a scope, version, zones, boundaries, actors, assets (components),
   data stores, data sets and flows, each with its required fields;
-- the scope's business criticality, exposure and tier;
 - a name for every actor;
 - an event and a threat profile for every threat scenario;
-- whether each threat profile is a person, its access level and its malicious intent (skill level
-  and applicability to the organisation are optional);
-- a priority for every control, and `mitigates` relationships that point only at threats;
-- a full inherent risk rating for every risk.
+- a status for every control, and `mitigates` relationships that point only at threats.
 
-Enums are limited to the values the mapping uses, and `refId`s follow the CycloneDX examples: lowercase `<prefix>-<symbolic-name>`
+Some values are required only to convert a document back to the library format. The schema
+accepts a TM-BOM without them; the converter refuses to convert it back and names the first one
+missing:
+
+- the scope's business criticality, exposure and tier;
+- whether each threat profile is a person, its access level and its malicious intent;
+- a priority for every control, and a status the library knows (not `in-progress`, `verified` or
+  a custom status);
+- a full inherent risk rating for every risk (likelihood, one impact with a description, and a
+  `qualitative-matrix` score), with a library likelihood level.
+
+`refId`s follow the CycloneDX examples: lowercase `<prefix>-<symbolic-name>`
 (for example `zone-prod-zone`), so references can always be resolved back. JSON Schema can't
 check that a reference points at an object that exists, or that each threat has exactly one
 scenario. The converter checks those.

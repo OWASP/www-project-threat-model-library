@@ -384,6 +384,24 @@ MAESTRO and MITRE-ATTACK, so a namespaced property is the CycloneDX-valid home. 
 CycloneDX working group (item 9). Library threats have no severity, so converting back stops with
 an error for a threat that has one.
 
+### 22. Library-only values are required only to convert back (2026-11-29)
+
+So that tools such as Sammy and the LF AI & Data skill can produce valid TM-BOMs without inventing
+values the library format needs (the source of the "Assumed for this example" values in the LF AI
+example), these are no longer required by the schema. The converter checks them before converting
+back to the library format and stops with an error naming the first one missing:
+
+- scope `business-criticality`, `exposure`, `tier` properties;
+- threat profile `is-person`, `access-level`, `malicious-intent` properties;
+- control `priority` property;
+- a risk's `inherentRisk`, and within it likelihood, exactly one impact with a description, and a
+  `qualitative-matrix` score.
+
+Control status, risk likelihood, impact and score levels now accept the full upstream lists
+(including `in-progress`, `verified`, custom statuses, `very-high`, `certain`, `negligible`);
+values the library format has no equivalent for stop the conversion back. Control status stays
+required. Library models are unaffected and still round-trip unchanged.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.

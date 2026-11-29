@@ -20945,8 +20945,7 @@
           "type": "object",
           "required": [
             "name",
-            "description",
-            "properties"
+            "description"
           ],
           "properties": {
             "description": {
@@ -20967,7 +20966,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 },
                 {
@@ -20981,7 +20980,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 },
                 {
@@ -20995,7 +20994,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 }
               ],
@@ -22244,8 +22243,7 @@
           "required": [
             "refId",
             "name",
-            "description",
-            "properties"
+            "description"
           ],
           "properties": {
             "refId": {
@@ -22284,7 +22282,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 },
                 {
@@ -22298,7 +22296,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 },
                 {
@@ -22312,7 +22310,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 },
                 {
@@ -22931,8 +22929,7 @@
             "refId",
             "name",
             "description",
-            "status",
-            "properties"
+            "status"
           ],
           "properties": {
             "refId": {
@@ -22942,35 +22939,6 @@
             "description": {
               "type": "string",
               "minLength": 1
-            },
-            "status": {
-              "oneOf": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "implemented",
-                    "recommended",
-                    "proposed",
-                    "approved",
-                    "planned",
-                    "decommissioned",
-                    "rejected"
-                  ]
-                },
-                {
-                  "type": "object",
-                  "required": [
-                    "name"
-                  ],
-                  "properties": {
-                    "name": {
-                      "enum": [
-                        "assumed"
-                      ]
-                    }
-                  }
-                }
-              ]
             },
             "appliesTo": {
               "description": "The modelled elements the control protects: assets, zones, flows, data stores, data sets or trust boundaries. Without it, the control applies to the whole system.",
@@ -22993,7 +22961,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 },
                 {
@@ -23075,8 +23043,7 @@
             "refId",
             "name",
             "statement",
-            "relatedThreats",
-            "inherentRisk"
+            "relatedThreats"
           ],
           "properties": {
             "refId": {
@@ -23092,35 +23059,12 @@
             },
             "inherentRisk": {
               "type": "object",
-              "required": [
-                "likelihood",
-                "impacts",
-                "score"
-              ],
               "properties": {
-                "likelihood": {
-                  "properties": {
-                    "level": {
-                      "enum": [
-                        "very-low",
-                        "low",
-                        "medium",
-                        "high",
-                        "certain"
-                      ]
-                    }
-                  }
-                },
                 "impacts": {
                   "type": "array",
                   "minItems": 1,
-                  "maxItems": 1,
                   "items": {
                     "type": "object",
-                    "required": [
-                      "level",
-                      "description"
-                    ],
                     "properties": {
                       "level": {
                         "enum": [
@@ -23131,32 +23075,6 @@
                           "catastrophic"
                         ]
                       }
-                    }
-                  }
-                },
-                "score": {
-                  "type": "object",
-                  "required": [
-                    "level",
-                    "score",
-                    "methodology"
-                  ],
-                  "properties": {
-                    "level": {
-                      "enum": [
-                        "low",
-                        "medium",
-                        "high",
-                        "critical"
-                      ]
-                    },
-                    "score": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 25
-                    },
-                    "methodology": {
-                      "const": "qualitative-matrix"
                     }
                   }
                 }

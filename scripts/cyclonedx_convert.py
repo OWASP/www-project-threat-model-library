@@ -602,9 +602,41 @@ def to_cyclonedx(tm):
 
 # --- CycloneDX -> native ----------------------------------------------------
 
+def require_library_fields(bom):
+    """The library format requires values that a CycloneDX TM-BOM may leave out. Check them
+    before converting back, and name the first one missing."""
+    bp = bom["blueprints"][0]
+    scope = bp.get("scope", {})
+    for name in ("business-criticality", "exposure", "tier"):
+        if prop_of(scope, name) is None:
+            raise ConversionError(f"scope has no {NS}{name}; the library format requires it")
+    for p in bom.get("profiles", {}).get("threatProfiles", []):
+        for name in ("is-person", "access-level", "malicious-intent"):
+            if prop_of(p, name) is None:
+                raise ConversionError(f"threat profile {p['refId']!r} has no {NS}{name}; the library format requires it")
+    for c in bom.get("controls", []):
+        if prop_of(c, "priority") is None:
+            raise ConversionError(f"control {c['refId']!r} has no {NS}priority; the library format requires it")
+        if "status" not in c:
+            raise ConversionError(f"control {c['refId']!r} has no status; the library format requires it")
+    for r in bom.get("risks", {}).get("risks", []):
+        inherent = r.get("inherentRisk", {})
+        score = inherent.get("score", {})
+        impacts = inherent.get("impacts", [])
+        if ("level" not in inherent.get("likelihood", {}) or len(impacts) != 1
+                or not {"level", "description"} <= set(impacts[0])
+                or not {"level", "score", "methodology"} <= set(score)
+                or score.get("methodology") != "qualitative-matrix"):
+            raise ConversionError(f"risk {r['refId']!r} needs a full qualitative-matrix inherentRisk "
+                                  "(likelihood, one impact with description, score) for the library format")
+        if "relatedThreats" not in r:
+            raise ConversionError(f"risk {r['refId']!r} has no relatedThreats; the library format requires them")
+
+
 def to_native(bom):
     if len(bom.get("blueprints", [])) != 1:
         raise ConversionError("expected exactly one blueprint")
+    require_library_fields(bom)
     bp = bom["blueprints"][0]
     tm = {}
     put(tm, "$schema", prop_of(bom, "source-schema"))
@@ -914,7 +946,10 @@ def main():
 
     with open(args.input) as f:
         document = json.load(f)
-    result = to_cyclonedx(document) if args.command == "to-cyclonedx" else to_native(document)
+    try:
+        result = to_cyclonedx(document) if args.command == "to-cyclonedx" else to_native(document)
+    except ConversionError as e:
+        sys.exit(f"conversion error: {e}")
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         with open(args.output, "w") as f:
