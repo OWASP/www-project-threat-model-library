@@ -28,29 +28,33 @@ a newer commit, change `SPEC_COMMIT` in `build-schema.sh` and run it; re-pin whe
 
 ## Required elements
 
-The profile is CycloneDX 2.0 plus rules that every TM-BOM must meet:
+The profile is upstream CycloneDX 2.0 plus what every good threat model needs, and nothing else:
 
-- exactly one blueprint, with a scope, version, zones, boundaries, actors, assets (components),
-  data stores, data sets and flows, each with its required fields;
-- a name for every actor;
-- an event and a threat profile for every threat scenario;
-- a status for every control, and `mitigates` relationships that point only at threats.
+- exactly one blueprint with the system model: zones, actors, assets and flows;
+- threats, each with a threat scenario that has an `event` (how it happens) and names its threat
+  source, a `threatProfile` or an `actor`. The source need not be malicious: a careless insider, a
+  supplier or a cloud provider are sources too;
+- controls, each with a status.
 
-Some values are required only to convert a document back to the library format. The schema
-accepts a TM-BOM without them; the converter refuses to convert it back and names the first one
-missing:
+Everything else is optional and follows upstream CycloneDX as is: refIds, scope, data stores and
+data sets, flow encryption, weakness references, zone types, risks and damage scenarios. JSON
+Schema can't check that a reference resolves or that each threat has exactly one scenario.
 
-- the scope's business criticality, exposure and tier;
-- whether each threat profile is a person, its access level and its malicious intent;
-- a priority for every control, and a status the library knows (not `in-progress`, `verified` or
-  a custom status);
-- a full inherent risk rating for every risk (likelihood, one impact with a description, and a
-  `qualitative-matrix` score), with a library likelihood level.
+**refIds.** Any refId CycloneDX accepts is valid. We recommend the style of the CycloneDX 2.0
+examples: lowercase `<kind>-<name>`, such as `zone-internal`, `asset-local-ide`, `threat-t01`.
+Avoid colons, which read like URNs and package URLs.
 
-`refId`s follow the CycloneDX examples: lowercase `<prefix>-<symbolic-name>`
-(for example `zone-prod-zone`), so references can always be resolved back. JSON Schema can't
-check that a reference points at an object that exists, or that each threat has exactly one
-scenario. The converter checks those.
+**One file per threat model, with its own system model.** In CycloneDX a use case
+(`definitions.useCases`) is a view inside one system model: the blueprint lists the assets and
+flows each use case exercises. A threat model scoped to one use case still carries the system model
+it needs. It may also link the system BOM it was sliced from, as provenance:
+`externalReferences: [{"type": "bom", "url": "urn:cdx:<serial>/<version>"}]`.
+
+**Legacy TML format.** `threat-model.schema.json` is legacy. Converting a TM-BOM back to it is best
+effort: it needs the library's refId prefixes and every value the library format requires (scope
+criticality, exposure and tier; threat profile attributes; control priority; a full risk rating),
+and the converter stops with an error naming the first thing missing. The six library models
+convert both ways unchanged.
 
 ## No data loss
 

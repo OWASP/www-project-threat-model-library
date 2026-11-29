@@ -4,12 +4,13 @@
   "$comment": "Source schema for the OWASP Threat Model Library CycloneDX 2.0 profile. The CycloneDX models it references come from the CycloneDX 2.0-dev commit pinned in build-schema.sh; run that script to regenerate the bundled schema. Do not edit the bundled file by hand.",
   "type": "object",
   "title": "OWASP Threat Model Library CycloneDX 2.0 Schema",
-  "description": "A CycloneDX 2.0 profile for OWASP Threat Model Library documents. It is CycloneDX 2.0 plus rules that require every element threat-model.schema.json requires, so any valid document converts back to the library format without loss. See cyclonedx/README.md and scripts/cyclonedx_convert.py.",
+  "description": "A minimum CycloneDX 2.0 profile for threat models in the OWASP Threat Model Library: upstream CycloneDX 2.0 plus the elements every good threat model needs (a system model, threats with scenarios and their sources, and controls). See cyclonedx/README.md.",
   "required": [
     "specFormat",
     "specVersion",
-    "metadata",
-    "blueprints"
+    "blueprints",
+    "threats",
+    "controls"
   ],
   "properties": {
     "$schema": {
@@ -44,29 +45,7 @@
       "default": 1
     },
     "metadata": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/cyclonedx-metadata-2.0/$defs/metadata"
-        },
-        {
-          "required": [
-            "tools"
-          ],
-          "properties": {
-            "tools": {
-              "required": [
-                "components"
-              ],
-              "properties": {
-                "components": {
-                  "minItems": 1
-                }
-              }
-            }
-          }
-        }
-      ],
-      "description": "Threat-model metadata. At least one tool component is required."
+      "$ref": "#/$defs/cyclonedx-metadata-2.0/$defs/metadata"
     },
     "inventories": {
       "$ref": "#/$defs/cyclonedx-component-2.0/$defs/inventories"
@@ -143,7 +122,8 @@
         {
           "items": {
             "$ref": "#/$defs/cyclonedx-threat-model-2.0/$defs/control"
-          }
+          },
+          "minItems": 1
         }
       ]
     },
@@ -172,7 +152,7 @@
           }
         }
       ],
-      "description": "Exactly one blueprint, holding the threat model's architecture and data flows."
+      "description": "Exactly one blueprint, holding the system model: zones, actors, assets and flows."
     },
     "profiles": {
       "allOf": [
@@ -181,9 +161,6 @@
         },
         {
           "type": "object",
-          "required": [
-            "threatProfiles"
-          ],
           "properties": {
             "threatProfiles": {
               "items": {
@@ -20943,10 +20920,6 @@
       "$defs": {
         "scope": {
           "type": "object",
-          "required": [
-            "name",
-            "description"
-          ],
           "properties": {
             "description": {
               "type": "string",
@@ -21120,95 +21093,38 @@
         },
         "zone": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description",
-            "type"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^zone-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
               "minLength": 1
             },
-            "type": {
-              "const": "trust"
-            }
+            "type": true
           }
         },
         "boundary": {
           "type": "object",
-          "required": [
-            "refId",
-            "type",
-            "zones"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^bnd-[0-9a-z-]+$"
+              "type": "string"
             },
-            "type": {
-              "const": "trust"
-            },
+            "type": true,
             "zones": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^zone-[0-9a-z-]+$"
-              },
-              "minItems": 2,
-              "maxItems": 2
+                "type": "string"
+              }
             },
             "crossingRequirements": {
               "properties": {
                 "authentication": {
-                  "items": {
-                    "oneOf": [
-                      {
-                        "type": "string",
-                        "enum": [
-                          "none",
-                          "bearer",
-                          "biometric"
-                        ]
-                      },
-                      {
-                        "type": "object",
-                        "required": [
-                          "name"
-                        ],
-                        "properties": {
-                          "name": {
-                            "enum": [
-                              "password",
-                              "otp",
-                              "challenge-response",
-                              "public-key",
-                              "sso",
-                              "social"
-                            ]
-                          }
-                        }
-                      }
-                    ]
-                  }
+                  "items": {}
                 },
                 "authorization": {
                   "items": {
-                    "type": "string",
-                    "enum": [
-                      "none",
-                      "acl",
-                      "rbac",
-                      "mac",
-                      "dac",
-                      "abac"
-                    ]
+                    "type": "string"
                   }
                 }
               }
@@ -21300,62 +21216,18 @@
         },
         "actor": {
           "type": "object",
-          "required": [
-            "refId",
-            "party",
-            "description",
-            "zone",
-            "properties"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^act-[0-9a-z-]+$"
+              "type": "string"
             },
-            "party": {
-              "oneOf": [
-                {
-                  "type": "object",
-                  "required": [
-                    "persona"
-                  ],
-                  "properties": {
-                    "persona": {
-                      "required": [
-                        "archetype"
-                      ],
-                      "properties": {
-                        "archetype": {
-                          "enum": [
-                            "end-user",
-                            "power-user",
-                            "administrator",
-                            "developer",
-                            "third-party"
-                          ]
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  "type": "object",
-                  "required": [
-                    "system"
-                  ]
-                }
-              ]
-            },
+            "party": true,
             "description": {
               "type": "string",
               "minLength": 1
             },
-            "permissions": {
-              "maxItems": 1
-            },
+            "permissions": true,
             "zone": {
-              "type": "string",
-              "pattern": "^zone-[0-9a-z-]+$"
+              "type": "string"
             },
             "properties": {
               "type": "array",
@@ -21371,7 +21243,7 @@
                       }
                     }
                   },
-                  "minContains": 1,
+                  "minContains": 0,
                   "maxContains": 1
                 }
               ],
@@ -21408,235 +21280,124 @@
         "asset": {
           "description": "A part of the system. Either an inline asset of any CycloneDX asset type (component, agent, model, tool, data, ...) with a name and description, or a reference to a BOM component such as an ML model with its model card. Every asset names its trust zone.",
           "type": "object",
-          "required": [
-            "refId",
-            "zone"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^[a-z]+-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
               "minLength": 1
             },
             "zone": {
-              "type": "string",
-              "pattern": "^zone-[0-9a-z-]+$"
+              "type": "string"
             },
             "componentRef": {
-              "type": "string",
-              "pattern": "^[a-z]+-[0-9a-z-]+$"
+              "type": "string"
             }
-          },
-          "oneOf": [
-            {
-              "required": [
-                "type",
-                "name",
-                "description"
-              ]
-            },
-            {
-              "required": [
-                "componentRef"
-              ]
-            }
-          ]
+          }
         },
         "relationship": {
           "description": "A typed relationship between modelled elements. Any predefined CycloneDX kind is allowed. The only custom kinds are a control's mitigates and supports links to threats.",
           "type": "object",
-          "required": [
-            "ref"
-          ],
           "properties": {
             "ref": {
-              "type": "string",
-              "pattern": "^[a-z]+-[0-9a-z-]+$"
+              "type": "string"
             },
             "aggregates": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "associates": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "composes": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "contains": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "dependsOn": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "generalizes": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "realizes": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "serves": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "custom": {
               "type": "array",
-              "minItems": 1,
-              "maxItems": 2,
               "items": {
                 "type": "object",
-                "required": [
-                  "type",
-                  "targets"
-                ],
                 "properties": {
-                  "type": {
-                    "enum": [
-                      "mitigates",
-                      "supports"
-                    ]
-                  },
+                  "type": {},
                   "targets": {
                     "type": "array",
                     "items": {
-                      "type": "string",
-                      "pattern": "^threat-[0-9a-z-]+$"
+                      "type": "string"
                     }
                   }
                 }
               },
-              "description": "A control's links to the threats it addresses: mitigates for direct mitigations (Tier 1 in LF AI's mappings) and, optionally, supports for supporting controls (Tier 2). Each type at most once.",
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "type": {
-                        "const": "mitigates"
-                      }
-                    }
-                  },
-                  "minContains": 0,
-                  "maxContains": 1
-                },
-                {
-                  "contains": {
-                    "properties": {
-                      "type": {
-                        "const": "supports"
-                      }
-                    }
-                  },
-                  "minContains": 0,
-                  "maxContains": 1
-                }
-              ]
+              "description": "A control's links to the threats it addresses: mitigates for direct mitigations (Tier 1 in LF AI's mappings) and, optionally, supports for supporting controls (Tier 2). Each type at most once."
             }
-          },
-          "allOf": [
-            {
-              "if": {
-                "required": [
-                  "custom"
-                ]
-              },
-              "then": {
-                "properties": {
-                  "ref": {
-                    "type": "string",
-                    "pattern": "^control-[0-9a-z-]+$"
-                  }
-                }
-              }
-            }
-          ]
+          }
         },
         "dataStore": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description",
-            "type",
-            "zone"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^store-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
               "minLength": 1
             },
             "type": {
-              "type": "string",
-              "enum": [
-                "relational",
-                "key-value",
-                "document",
-                "object",
-                "graph",
-                "time-series"
-              ]
+              "type": "string"
             },
             "zone": {
-              "type": "string",
-              "pattern": "^zone-[0-9a-z-]+$"
+              "type": "string"
             }
           }
         },
         "dataSet": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description",
-            "placements"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^dataset-[0-9a-z-]+$"
+              "type": "string"
             },
             "placements": {
               "items": {
                 "properties": {
                   "dataStore": {
-                    "type": "string",
-                    "pattern": "^store-[0-9a-z-]+$"
+                    "type": "string"
                   }
                 }
               }
@@ -21645,51 +21406,14 @@
               "items": {
                 "properties": {
                   "informationTypes": {
-                    "items": {
-                      "oneOf": [
-                        {
-                          "type": "string",
-                          "enum": [
-                            "pii",
-                            "phi",
-                            "financial",
-                            "intellectual-property",
-                            "credentials",
-                            "pci",
-                            "operational"
-                          ]
-                        },
-                        {
-                          "type": "object",
-                          "required": [
-                            "name"
-                          ],
-                          "properties": {
-                            "name": {
-                              "enum": [
-                                "business",
-                                "government"
-                              ]
-                            }
-                          }
-                        }
-                      ]
-                    }
+                    "items": {}
                   }
                 }
               }
             },
             "authorization": {
               "items": {
-                "type": "string",
-                "enum": [
-                  "none",
-                  "acl",
-                  "rbac",
-                  "mac",
-                  "dac",
-                  "abac"
-                ]
+                "type": "string"
               }
             },
             "properties": {
@@ -21816,30 +21540,19 @@
         },
         "flow": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description",
-            "type",
-            "source",
-            "destination"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^flow-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
               "minLength": 1
             },
             "source": {
-              "type": "string",
-              "pattern": "^[a-z]+-[0-9a-z-]+$"
+              "type": "string"
             },
             "destination": {
-              "type": "string",
-              "pattern": "^[a-z]+-[0-9a-z-]+$"
+              "type": "string"
             },
             "properties": {
               "type": "array",
@@ -21925,121 +21638,37 @@
               }
             }
           },
-          "description": "A flow of any CycloneDX type. Data flows are the library's data flows and must say whether they are encrypted.",
-          "allOf": [
-            {
-              "if": {
-                "required": [
-                  "type"
-                ],
-                "properties": {
-                  "type": {
-                    "const": "data"
-                  }
-                }
-              },
-              "then": {
-                "required": [
-                  "encrypted"
-                ]
-              }
-            }
-          ]
+          "description": "A flow of any CycloneDX type. Data flows are the library's data flows and must say whether they are encrypted."
         },
         "assumption": {
           "type": "object",
-          "required": [
-            "refId",
-            "description",
-            "validity"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^asm-[1-9][0-9]*$"
+              "type": "string"
             },
-            "validity": {
-              "enum": [
-                "verified",
-                "unverified",
-                "invalid"
-              ]
-            }
+            "validity": true
           }
         },
         "visualization": {
           "type": "object",
-          "required": [
-            "name",
-            "attachment"
-          ],
           "properties": {
             "attachment": {
               "type": "object",
-              "required": [
-                "mediaType",
-                "content"
-              ],
               "properties": {
-                "mediaType": {
-                  "enum": [
-                    "text/vnd.graphviz",
-                    "text/vnd.mermaid",
-                    "text/vnd.plantuml",
-                    "image/svg+xml",
-                    "application/vnd.jgraph.mxfile",
-                    "image/png"
-                  ]
-                }
-              },
-              "allOf": [
-                {
-                  "if": {
-                    "required": [
-                      "mediaType"
-                    ],
-                    "properties": {
-                      "mediaType": {
-                        "const": "image/png"
-                      }
-                    }
-                  },
-                  "then": {
-                    "required": [
-                      "encoding"
-                    ]
-                  }
-                }
-              ]
+                "mediaType": {}
+              }
             }
           },
           "description": "A diagram with its source embedded. Diagrams kept elsewhere, such as on Mural, must be exported and embedded; a url may sit alongside. PNG content is base64-encoded."
         },
         "blueprint": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "modelTypes",
-            "scope",
-            "metadata",
-            "zones",
-            "boundaries",
-            "actors",
-            "assets",
-            "dataStores",
-            "dataSets",
-            "flows"
-          ],
           "properties": {
             "scope": {
               "$ref": "#/$defs/cyclonedx-threat-model-2.0/$defs/scope"
             },
             "metadata": {
               "type": "object",
-              "required": [
-                "ordinalVersion"
-              ],
               "properties": {}
             },
             "visualizations": {
@@ -22236,37 +21865,26 @@
               }
             }
           },
-          "description": "The single blueprint holding the threat model's architecture. Everything the OWASP Threat Model Library requires is required here."
+          "description": "The single blueprint holding the threat model's architecture. Everything the OWASP Threat Model Library requires is required here.",
+          "required": [
+            "zones",
+            "actors",
+            "assets",
+            "flows"
+          ]
         },
         "threatProfile": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^tp-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
               "minLength": 1
             },
             "skillSet": {
-              "minItems": 1,
-              "maxItems": 1,
-              "items": {
-                "enum": [
-                  "script_kid",
-                  "insider",
-                  "engineer",
-                  "expert_engineer",
-                  "oc_sponsored",
-                  "state_sponsored"
-                ]
-              }
+              "items": {}
             },
             "properties": {
               "type": "array",
@@ -22442,49 +22060,29 @@
         },
         "threat": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^threat-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
               "minLength": 1
             },
             "origin": {
-              "type": "string",
-              "enum": [
-                "adversarial",
-                "accidental",
-                "structural",
-                "environmental"
-              ]
+              "type": "string"
             },
             "attackPatterns": {
               "items": {
-                "type": "string",
-                "pattern": "^ap-(capec-[0-9]+(-[0-9]+)?|atlas-[0-9a-z-]+|attack-[0-9a-z-]+)$"
+                "type": "string"
               }
             },
             "weaknesses": {
               "items": {
-                "required": [
-                  "identifiers"
-                ],
                 "properties": {
                   "identifiers": {
-                    "minItems": 1,
-                    "maxItems": 1,
                     "items": {
                       "properties": {
-                        "scheme": {
-                          "const": "cwe"
-                        }
+                        "scheme": {}
                       }
                     }
                   }
@@ -22495,15 +22093,13 @@
               "type": "array",
               "description": "The modelled elements the threat affects: assets of any type, flows, data stores, data sets or zones.",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "mitigations": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^control-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "properties": {
@@ -22776,44 +22372,13 @@
               }
             }
           },
-          "anyOf": [
-            {
-              "required": [
-                "origin"
-              ]
-            },
-            {
-              "required": [
-                "properties"
-              ],
-              "properties": {
-                "properties": {
-                  "contains": {
-                    "properties": {
-                      "name": {
-                        "const": "org.owasp.threat-model-library.sources"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          ],
           "description": "A threat. Its persona and triggering event live on the matching scenario."
         },
         "scenario": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "event",
-            "threats",
-            "threatProfile"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^ts-[0-9a-z-]+$"
+              "type": "string"
             },
             "event": {
               "type": "string",
@@ -22822,119 +22387,39 @@
             "threats": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^threat-[0-9a-z-]+$"
-              },
-              "minItems": 1,
-              "maxItems": 1
+                "type": "string"
+              }
             },
             "threatProfile": {
-              "type": "string",
-              "pattern": "^tp-[0-9a-z-]+$"
+              "type": "string"
             }
-          }
+          },
+          "required": [
+            "event"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "threatProfile"
+              ]
+            },
+            {
+              "required": [
+                "actor"
+              ]
+            }
+          ],
+          "description": "Every threat scenario says how the threat happens (event) and names its threat source (a threat profile or an actor). The source need not be malicious: a careless insider, a supplier or a cloud provider are sources too (NIST SP 800-30 accidental, structural and environmental sources)."
         },
         "attackPattern": {
           "description": "An attack pattern from CAPEC (ap-capec-<id>, with a capecId), MITRE ATLAS (ap-atlas-<id>) or MITRE ATT&CK (ap-attack-<id>). ATLAS and ATT&CK patterns describe their technique in techniques, each with an id or a tactic; the exact MITRE ID, such as AML.T0051.001, goes in techniques[].id.",
-          "type": "object",
-          "required": [
-            "refId",
-            "name"
-          ],
-          "oneOf": [
-            {
-              "required": [
-                "capecId"
-              ],
-              "properties": {
-                "refId": {
-                  "type": "string",
-                  "pattern": "^ap-capec-[0-9]+(-[0-9]+)?$"
-                }
-              }
-            },
-            {
-              "not": {
-                "required": [
-                  "capecId"
-                ]
-              },
-              "required": [
-                "techniques"
-              ],
-              "properties": {
-                "refId": {
-                  "type": "string",
-                  "pattern": "^ap-atlas-[0-9a-z-]+$"
-                },
-                "techniques": {
-                  "type": "array",
-                  "minItems": 1,
-                  "items": {
-                    "anyOf": [
-                      {
-                        "required": [
-                          "id"
-                        ]
-                      },
-                      {
-                        "required": [
-                          "tactic"
-                        ]
-                      }
-                    ]
-                  }
-                }
-              }
-            },
-            {
-              "not": {
-                "required": [
-                  "capecId"
-                ]
-              },
-              "required": [
-                "techniques"
-              ],
-              "properties": {
-                "refId": {
-                  "type": "string",
-                  "pattern": "^ap-attack-[0-9a-z-]+$"
-                },
-                "techniques": {
-                  "type": "array",
-                  "minItems": 1,
-                  "items": {
-                    "anyOf": [
-                      {
-                        "required": [
-                          "id"
-                        ]
-                      },
-                      {
-                        "required": [
-                          "tactic"
-                        ]
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          ]
+          "type": "object"
         },
         "control": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "description",
-            "status"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^control-[0-9a-z-]+$"
+              "type": "string"
             },
             "description": {
               "type": "string",
@@ -22943,8 +22428,7 @@
             "appliesTo": {
               "description": "The modelled elements the control protects: assets, zones, flows, data stores, data sets or trust boundaries. Without it, the control applies to the whole system.",
               "items": {
-                "type": "string",
-                "pattern": "^[a-z]+-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "properties": {
@@ -23035,26 +22519,21 @@
                 ]
               }
             }
-          }
+          },
+          "required": [
+            "status"
+          ]
         },
         "risk": {
           "type": "object",
-          "required": [
-            "refId",
-            "name",
-            "statement",
-            "relatedThreats"
-          ],
           "properties": {
             "refId": {
-              "type": "string",
-              "pattern": "^risk-[0-9a-z-]+$"
+              "type": "string"
             },
             "relatedThreats": {
               "type": "array",
               "items": {
-                "type": "string",
-                "pattern": "^threat-[0-9a-z-]+$"
+                "type": "string"
               }
             },
             "inherentRisk": {
@@ -23062,19 +22541,10 @@
               "properties": {
                 "impacts": {
                   "type": "array",
-                  "minItems": 1,
                   "items": {
                     "type": "object",
                     "properties": {
-                      "level": {
-                        "enum": [
-                          "negligible",
-                          "low",
-                          "moderate",
-                          "major",
-                          "catastrophic"
-                        ]
-                      }
+                      "level": {}
                     }
                   }
                 }
@@ -23178,12 +22648,10 @@
               "items": {
                 "properties": {
                   "source": {
-                    "type": "string",
-                    "pattern": "^[a-z]+-[0-9a-z-]+$"
+                    "type": "string"
                   },
                   "destination": {
-                    "type": "string",
-                    "pattern": "^[a-z]+-[0-9a-z-]+$"
+                    "type": "string"
                   }
                 }
               }

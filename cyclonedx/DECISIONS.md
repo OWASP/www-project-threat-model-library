@@ -409,6 +409,30 @@ behaviours, damage scenarios, risk appetites and assessments to the methods that
 MAESTRO, OCTAVE Allegro, Trike, ISO/SAE 21434 TARA), so the profile is not limited to STRIDE-style
 analysis. Upstream already allows all of them; documentation only, nothing becomes required.
 
+### 24. A minimum profile; TML is legacy (2026-11-29)
+
+CycloneDX is the format of record, so the profile must not reject valid CycloneDX for the sake of
+converting back to the legacy library format. Validated against LF AI & Data's current code
+assistant BOMs (system BOM and use-case TM-BOMs 1a and 1b, 19 November), the profile failed on
+about 1,100 points, nearly all library-format rules rather than missing data. Agreed with the
+project lead:
+
+- **Required:** one blueprint with zones, actors, assets and flows; threats, each with a threat
+  scenario that has an event and a threat source (`threatProfile` or `actor`, malicious or not);
+  controls, each with a status. Everything else follows upstream CycloneDX.
+- **refIds:** not enforced; the README recommends the CycloneDX example style `<kind>-<name>`.
+  Upstream's 2.0 examples use it for 563 refIds; colons appear only in package URLs.
+- **Use cases:** CycloneDX defines a use case as a view inside one system model, so each library
+  file carries its own system model. A file may link the system BOM it was sliced from with a
+  BOM-Link, as LF AI does. Linked-only TM-BOMs were considered (one source of truth, no drift) but
+  need both files to verify, and few tools resolve BOM-Links yet.
+- **TML is legacy:** converting back is best effort; the converter stops naming what is missing.
+  This supersedes the prescriptive rules of decision 4 and the refId rules of decision 18.
+
+LF AI's TM-BOMs 1a and 1b validate except 17 scenarios with no threat source (outages, tool
+failures, over-granted permissions); LF AI adds a non-malicious source to each. Their system BOM
+is not a threat model, so it is not a library file.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.

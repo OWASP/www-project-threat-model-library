@@ -634,6 +634,16 @@ def require_library_fields(bom):
 
 
 def to_native(bom):
+    """Best effort: the library format is legacy. A TM-BOM that lacks something the library
+    format needs, or uses refIds not in the library's "<prefix>-<name>" style, stops with an
+    error naming what is missing."""
+    try:
+        return _to_native(bom)
+    except (KeyError, IndexError, TypeError) as e:
+        raise ConversionError(f"the library format needs {e!s} here, and this TM-BOM does not have it") from None
+
+
+def _to_native(bom):
     if len(bom.get("blueprints", [])) != 1:
         raise ConversionError("expected exactly one blueprint")
     require_library_fields(bom)
