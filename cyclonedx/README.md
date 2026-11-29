@@ -1,9 +1,10 @@
 # CycloneDX 2.0 threat model profile
 
-A CycloneDX 2.0 representation of OWASP Threat Model Library documents. It carries every field of
-[`threat-model.schema.json`](../threat-model.schema.json) with no data loss. This is a proposal:
-It has two examples until the schema is agreed: Husky AI, converted from the library, and LF AI & Data's code
-assistant, an AI system modelled directly in CycloneDX.
+The CycloneDX 2.0 TM-BOM profile for OWASP Threat Model Library threat models: upstream CycloneDX
+plus the minimum every good threat model needs. The legacy library format,
+[`threat-model.schema.json`](../threat-model.schema.json), converts to it with no data loss. This
+is a proposal. Examples: Husky AI, converted from the library, and LF AI & Data's code assistant
+sub use cases 1a and 1b, from LF AI's own TM-BOMs.
 
 | File | Purpose |
 |------|---------|
@@ -12,7 +13,7 @@ assistant, an AI system modelled directly in CycloneDX.
 | `build-schema.sh` | Regenerates the bundled schema from the pinned CycloneDX 2.0-dev commit. |
 | `DECISIONS.md` | Why the profile looks the way it does, and the status of the work. |
 | `husky-ai-threat-model-cyclonedx-2.0.json` | Example: [Husky AI](../threat-models/ai-ml-systems/husky-ai-threat-model.json), converted. |
-| `lfai-code-assistant-threat-model-cyclonedx-2.0.json` | Example: LF AI & Data's [code assistant](https://github.com/lfai/security-and-compliance/tree/main/subgroups/use-cases-and-threat-models/use_cases/code_assistant) use case. CycloneDX only; values LF AI has not recorded are marked as assumed. |
+| `lfai-code-assistant-1a-threat-model-cyclonedx-2.0.json`, `…-1b-…` | Examples: LF AI & Data's [code assistant](https://github.com/lfai/security-and-compliance/tree/main/subgroups/use-cases-and-threat-models/use_cases/code_assistant) sub use cases 1a (local agentic framework) and 1b (agentic SaaS), from LF AI's TM-BOMs of 19 November 2026 brought in line with this profile (decision 27). |
 | [`../scripts/cyclonedx_convert.py`](../scripts/cyclonedx_convert.py) | Converts in both directions and checks round trips. |
 
 ## Source of the CycloneDX models

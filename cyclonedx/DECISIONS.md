@@ -15,11 +15,9 @@ Newest status first, then decisions in the order they were made.
   - [Husky AI](husky-ai-threat-model-cyclonedx-2.0.json), converted from
     [`threat-models/ai-ml-systems/husky-ai-threat-model.json`](../threat-models/ai-ml-systems/husky-ai-threat-model.json).
     It validates against the profile and converts back to the original exactly.
-  - [LF AI & Data code assistant](lfai-code-assistant-threat-model-cyclonedx-2.0.json), built from LF AI's
-    `definition.md`, assets/controls/threats tables and the "Threat modeling - Use case: Code Assistant"
-    spreadsheet. It validates against the profile and is CycloneDX only. **Values LF AI has not recorded
-    were assumed for the example and are pending LF AI review**; each carries an annotation starting
-    "Assumed for this example, pending LF AI review".
+  - LF AI & Data code assistant, sub use cases [1a](lfai-code-assistant-1a-threat-model-cyclonedx-2.0.json)
+    and [1b](lfai-code-assistant-1b-threat-model-cyclonedx-2.0.json), from LF AI's own TM-BOMs
+    (decision 27). They replace the October example built from LF AI's spreadsheet.
 - **On hold:** the other library models. They will be converted once the schema is agreed.
   All six already convert without loss; CI checks this on every pull request.
 - **Open:** CycloneDX gaps raised with the CycloneDX working group (see the end of this file).
@@ -304,7 +302,7 @@ tested against the profile; gaps are being worked through one at a time.
   values map here; a place that is not modelled (such as "a pastebin or forum post") either becomes
   an asset or actor, or goes in the step's `description`. Nothing is lost, but free text is no
   longer accepted where CycloneDX expects a reference.
-- **Code assistant example (2026-10-13):** `lfai-code-assistant-threat-model-cyclonedx-2.0.json`
+- **Code assistant example (2026-10-13, replaced by decision 27):** `lfai-code-assistant-threat-model-cyclonedx-2.0.json`
   models LF AI's code assistant from their sources: 51 threats with scenarios, 36 flows, 3 use cases,
   35 assets (LF AI's components plus information assets A01–A14), 78 controls (52 NIST SP 800-53,
   linked by `mitigates`/`supports` from LF AI's tiers, satisfying NIST and CSA AICM requirements,
@@ -460,6 +458,31 @@ predefined OWASP taxonomies (item 10).
   `mitigations` too; 65 such entries were removed (they remain as `supports` links).
 - **AI lifecycle (training, inference):** left out of the profile; LF AI's `lfai:lifecycle` scopes
   their own catalogue sweep.
+
+### 27. LF AI examples come from LF AI's own TM-BOMs (2026-11-29)
+
+The October code assistant example, built by hand from LF AI's spreadsheet with assumed values, is
+replaced by LF AI's skill-generated TM-BOMs for sub use cases 1a and 1b
+(`lfai/security-and-compliance`, 19 November 2026), brought in line with this profile by `scripts/lfai_to_profile.py`.
+Nothing is assumed and nothing is dropped:
+
+- refIds restyled from `<kind>:<name>` to `<kind>-<name>`, references in text included;
+- `lfai:catalogue-item` OWASP Top 10 items become weakness categories (decision 25);
+- NIST SP 800-30 (decision 26): each scenario without an actor or threat profile (8 in 1a, 9 in 1b:
+  outages, tool failures, over-granted permissions) gets a threat profile named after its recorded
+  NIST threat source, e.g. "TS-STR-11 Structural - Software - General-Purpose Application"; NIST
+  threat events are appended to `threatScenario.event`; NIST adverse impacts become custom impact
+  categories on the scenario's damage scenarios. Damage scenarios are shared between threats, so a
+  damage scenario carries the adverse impacts of every threat that leads to it;
+- control tiers (decision 26): links from threats to tier 2 controls move from `mitigations` to
+  `supports` relationships;
+- CAPEC IDs a control mitigates (`lfai:mitigates`) move to `attackPattern.mitigations` where the
+  pattern is modelled; the rest stay as properties;
+- other `lfai:` properties (AI-specific, AICM parent, techniques, rationales, use case lifecycle)
+  stay as they are; they are valid CycloneDX. Each file keeps its BOM-Link to LF AI's system BOM.
+
+When LF AI regenerates with these conventions (lfai/security-and-compliance#72), the files are
+replaced with theirs.
 
 ## Raised with the CycloneDX working group
 

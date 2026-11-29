@@ -38,7 +38,8 @@ jobs:
           schema: ./cyclonedx/cyclonedx-threat-model-2.0-bundled.schema.json
           files: |
             ./cyclonedx/husky-ai-threat-model-cyclonedx-2.0.json
-            ./cyclonedx/lfai-code-assistant-threat-model-cyclonedx-2.0.json
+            ./cyclonedx/lfai-code-assistant-1a-threat-model-cyclonedx-2.0.json
+            ./cyclonedx/lfai-code-assistant-1b-threat-model-cyclonedx-2.0.json
           all-errors: true
 
       - name: Check lossless CycloneDX conversion
