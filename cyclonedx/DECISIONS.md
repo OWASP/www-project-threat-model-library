@@ -484,6 +484,13 @@ Nothing is assumed and nothing is dropped:
 When LF AI regenerates with these conventions (lfai/security-and-compliance#72), the files are
 replaced with theirs.
 
+### 28. Legacy format and naming (2026-11-29)
+
+`threat-model.schema.json` is the legacy library format: supported until the six models are
+migrated, then deprecated (agreed in #project-threat-model-library). The project README and the
+specification page say so. The new format's name is still open (suggestions: "TML", "OWASP TM-BOM
+profile", "OWASP TM Schema"); until it is chosen the docs say "CycloneDX 2.0 TM-BOM profile".
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
