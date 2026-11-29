@@ -9,7 +9,7 @@ assistant, an AI system modelled directly in CycloneDX.
 |------|---------|
 | `cyclonedx-threat-model-2.0.schema.json` | Source schema. Edit this one. |
 | `cyclonedx-threat-model-2.0-bundled.schema.json` | Generated, self-contained schema used for validation. |
-| `build-schema.sh` | Regenerates the bundled schema from the pinned CycloneDX fork. |
+| `build-schema.sh` | Regenerates the bundled schema from the pinned CycloneDX 2.0-dev commit. |
 | `DECISIONS.md` | Why the profile looks the way it does, and the status of the work. |
 | `husky-ai-threat-model-cyclonedx-2.0.json` | Example: [Husky AI](../threat-models/ai-ml-systems/husky-ai-threat-model.json), converted. |
 | `lfai-code-assistant-threat-model-cyclonedx-2.0.json` | Example: LF AI & Data's [code assistant](https://github.com/lfai/security-and-compliance/tree/main/subgroups/use-cases-and-threat-models/use_cases/code_assistant) use case. CycloneDX only; values LF AI has not recorded are marked as assumed. |
@@ -17,12 +17,14 @@ assistant, an AI system modelled directly in CycloneDX.
 
 ## Source of the CycloneDX models
 
-The bundled schema is built from
-[`P3tra-WP/specification`](https://github.com/P3tra-WP/specification) on branch
-`2.0-dev-threatmodeling-library-parity`, at commit `7973584`. The build uses that fork's own
-bundler (`tools/src/main/js/bundler`). The SPDX, behaviour taxonomy and cryptography definition
-schemas are bundled too, so no `$ref` points outside the file. To move to a newer fork commit,
-change `SPEC_COMMIT` in `build-schema.sh` and run it.
+CycloneDX is the format of record: the profile is upstream CycloneDX 2.0 plus extra rules, and
+library and LF AI & Data data are transformed into it, never the other way round. CycloneDX 2.0
+is not released yet (`master` is 1.7), so the TM-BOM models come from the
+[`2.0-dev`](https://github.com/CycloneDX/specification/tree/2.0-dev) branch, pinned at commit
+`af522c0` (27 November 2026), which includes the library parity work (CycloneDX PR #1034). The
+build uses CycloneDX's own bundler (`tools/src/main/js/bundler`). The SPDX, behaviour taxonomy and
+cryptography definition schemas are bundled too, so no `$ref` points outside the file. To move to
+a newer commit, change `SPEC_COMMIT` in `build-schema.sh` and run it; re-pin when 2.0 is released.
 
 ## Required elements
 
@@ -38,7 +40,7 @@ The profile is CycloneDX 2.0 plus rules that require everything the library form
 - a priority for every control, and `mitigates` relationships that point only at threats;
 - a full inherent risk rating for every risk.
 
-Enums are limited to the values the mapping uses, and `bom-ref`s follow the CycloneDX examples: lowercase `<prefix>-<symbolic-name>`
+Enums are limited to the values the mapping uses, and `refId`s follow the CycloneDX examples: lowercase `<prefix>-<symbolic-name>`
 (for example `zone-prod-zone`), so references can always be resolved back. JSON Schema can't
 check that a reference points at an object that exists, or that each threat has exactly one
 scenario. The converter checks those.
@@ -75,8 +77,8 @@ on the closest owning object. "Property" in the table below means that fallback.
 | `product_release_date` | blueprint property `product-release-date` |
 | `repo_link`, `release_docs_link` | blueprint `externalReferences` of type `vcs`, `release-notes` |
 | `diagrams[]` | `visualizations[]`: `title`→`name`, `link`→`url`, `source`→`attachment.content`, `type`→`attachment.mediaType` (`text/vnd.graphviz`, `text/vnd.mermaid`, `text/vnd.plantuml`, `image/svg+xml`) |
-| `trust_zones[]` | `zones[]` of type `trust`, bom-ref `zone-<name>` |
-| `trust_boundaries[]` | `boundaries[]` of type `trust`, bom-ref `bnd-<a>-<b>`; methods → `crossingRequirements`; token and logout flags → `sessionManagement` |
+| `trust_zones[]` | `zones[]` of type `trust`, refId `zone-<name>` |
+| `trust_boundaries[]` | `boundaries[]` of type `trust`, refId `bnd-<a>-<b>`; methods → `crossingRequirements`; token and logout flags → `sessionManagement` |
 | `actors[]` | `actors[]`; `type` → `party` (persona archetype, or `system` for `system`); `title` → property `title`; `permissions` → `permissions[0]` |
 | `components[]` | `assets[]` of type `component`; `repo_link` → `vcs` external reference; `parent_component` → `relationships[].contains` |
 | `data_stores[]` | `dataStores[]`; `sql`→`relational`, `key_value`→`key-value`, `time_series`→`time-series` |
@@ -84,14 +86,14 @@ on the closest owning object. "Property" in the table below means that fallback.
 | `data_flows[]` | `flows[]` of type `data`; `has_sensitive_data` → a `sensitive-data` data profile classified `confidential` |
 | `assumptions[]` | `assumptions[]`; `confirmed`/`unconfirmed`/`rejected` → `verified`/`unverified`/`invalid`; one topic → `topic`, otherwise blueprint property `assumption-topics` |
 | `threat_personas[]` | `profiles.threatProfiles[]`; `skill_level` → `skillSet[0]` (plus a derived `sophistication`); `is_person`, `access_level`, `malicious_intent`, `applicability_to_org` → properties |
-| `threats[]` | `threats.threats[]` plus one `threats.scenarios[]` entry each, which holds `event` and `threat_persona` (`threatProfile`) |
+| `threats[]` | `threats.threats[]` plus one `threats.threatScenarios[]` entry each, which holds `event` and `threat_persona` (`threatProfile`) |
 | `threats[].sources` | `origin` (NIST SP 800-30: `adversarial`, `accidental`, `structural`, `environmental`); more or fewer than one source → property `sources` |
-| `threats[].attack_mechanisms` | `threats.attackPatterns[]` (`capecId`, `name`), referenced by bom-ref |
-| `threats[].weaknesses` | `weaknesses[].cweId`; each title → a `documentation` external reference to the CWE definition page, title in `comment` (a CycloneDX weakness holds a `cweId` or a `name`, never both) |
-| `threats[].components_affected` | `affectedAssets` |
+| `threats[].attack_mechanisms` | `threats.attackPatterns[]` (`capecId`, `name`), referenced by refId |
+| `threats[].weaknesses` | `weaknesses[]`: `cwe_id` → `identifiers[{"scheme": "cwe", "value": "CWE-<id>"}]`, `cwe_title` → `name` |
+| `threats[].components_affected` | `affects` |
 | `controls[]` | `controls[]`; `trust_boundary` → `appliesTo`; `priority` → property; `threats` → a blueprint relationship `{"ref": "control-…", "custom": [{"type": "mitigates", "targets": ["threat-…"]}]}` in native order, mirrored as each threat's `mitigations` |
 | `controls[].status` | `active`→`implemented`, `suggested`→`recommended`, `under_review`→`proposed`, `scheduled`→`planned`, `retired`→`decommissioned`, `wont_do`→`rejected`, `approved`→`approved`, `assumed`→custom `assumed` |
-| `risks[]` | `risks.risks[]`; `description` → `statement`; `threats` → `relatedThreats`; likelihood, impact, `impact_description`, score and level → `inherentRisk` with methodology `qualitative-matrix` |
+| `risks[]` | `risks.risks[]`; `description` → `statement`; `threats` → `relatedThreats`; likelihood, impact, `impact_description`, score and level → `inherentRisk` (one entry in `impacts`) with methodology `qualitative-matrix` |
 | `risks[].level` | `riskScore.level`; `very_low` and `very_high` have no CycloneDX level of their own, so they are also kept in property `risk-level` |
 | `extensions` | BOM `ext:<domain>:<path>` keys, or property `extension` for values CycloneDX extensions cannot hold |
 
@@ -115,6 +117,6 @@ optional, and a document using them is CycloneDX only: the converter refuses to 
 | MITRE ATLAS and ATT&CK | `ap-atlas-…` / `ap-attack-…` attack patterns with `techniques` |
 | OWASP LLM Top 10, IBM AI Risk Atlas, DASF | `documentation` external references on the threat |
 | NIST SP 800-53, CSA AICM | `definitions.standards`, linked by `control.satisfies` |
-| Who, impact, NIST SP 800-30 | `scenario.actor`, `scenario.impact`, `scenario.event`; justifications as `annotations` |
+| Who, harm, NIST SP 800-30 | `threatScenario.actor`, `threatScenario.event`; harm as a damage scenario in `risks.damageScenarios`, linked from `threatScenario.damageScenarios` (optional); justifications as `annotations` |
 | AI-specific flag, technology layer | threat properties `ai-specific`, `threat-layer` |
 | Attack paths, review notes | `threats.attackPaths`, `annotations` |

@@ -31,7 +31,7 @@ SCHEMA_URL = ("https://github.com/OWASP/www-project-threat-model-library/blob/ma
               "cyclonedx/cyclonedx-threat-model-2.0-bundled.schema.json")
 TOOL = {
     "type": "application",
-    "bom-ref": "tool-owasp-threat-model-library-cyclonedx-convert",
+    "refId": "tool-owasp-threat-model-library-cyclonedx-convert",
     "name": "OWASP Threat Model Library CycloneDX converter",
     "version": "1.0",
 }
@@ -167,13 +167,11 @@ SENSITIVE_DATA_PROFILE = {"name": "sensitive-data", "classification": "confident
 DATA_SENSITIVITY_PROFILE = "data-sensitivity"
 RFC3339 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$")
 EXT_KEY = re.compile(r"^ext:[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}:.+$")
-CWE_TITLE = re.compile(r"^CWE-(\d+): (.*)$", re.DOTALL)
-CWE_URL = "https://cwe.mitre.org/data/definitions/{}.html"
 
 
 # --- helpers ----------------------------------------------------------------
 
-# bom-refs follow the CycloneDX examples: lowercase "<prefix>-<symbolic name>".
+# refIds follow the CycloneDX examples: lowercase "<prefix>-<symbolic name>".
 # No prefix starts another, so a reference's kind can always be read back.
 PREFIX = {
     "trust-zone": "zone",
@@ -257,7 +255,7 @@ def to_datetime(value):
 
 
 def typed_ref(target, owner, end, props):
-    """Native typed-symbolic-name -> bom-ref, keeping the exact type string."""
+    """Native typed-symbolic-name -> refId, keeping the exact type string."""
     kind = target["type"].removeprefix("#/$defs/").replace("_", "-")
     if kind not in PREFIX:
         raise ConversionError(f"flow {end} type {target['type']!r} is not a library element")
@@ -315,7 +313,7 @@ def to_cyclonedx(tm):
         bp_props.append(prop("product-release-date", tm["product_release_date"]))
 
     bp = {
-        "bom-ref": "bp-threat-model",
+        "refId": "bp-threat-model",
         "name": scope["title"],
         "modelTypes": ["architecture", "data-flow"],
         "scope": {"name": scope["title"], "description": scope["description"], "properties": scope_props},
@@ -332,24 +330,24 @@ def to_cyclonedx(tm):
             put(v, "url", d.get("link"))
             bp["visualizations"].append(v)
 
-    bp["zones"] = [{"bom-ref": ref("trust-zone", z["symbolic_name"]), "name": z["title"],
+    bp["zones"] = [{"refId": ref("trust-zone", z["symbolic_name"]), "name": z["title"],
                     "description": z["description"], "type": "trust"} for z in tm["trust_zones"]]
 
     bp["boundaries"] = []
-    boundary_refs = {}  # (zone a, zone b) -> bom-ref of the first boundary between them
+    boundary_refs = {}  # (zone a, zone b) -> refId of the first boundary between them
     for tb in tm["trust_boundaries"]:
         a, b = tb["trust_zone_a"], tb["trust_zone_b"]
         if a == b:
             raise ConversionError(f"trust boundary from {a!r} to itself; CycloneDX boundaries need two distinct zones")
         # Zone names contain hyphens, so the zones are read from the boundary, never from its
-        # bom-ref; a clash such as "a-b"+"c" and "a"+"b-c" just gets a numeric suffix.
+        # refId; a clash such as "a-b"+"c" and "a"+"b-c" just gets a numeric suffix.
         boundary_ref = ref("trust-boundary", f"{a}-{b}")
-        taken = {x["bom-ref"] for x in bp["boundaries"]}
+        taken = {x["refId"] for x in bp["boundaries"]}
         n = 2
         while boundary_ref in taken:
             boundary_ref, n = ref("trust-boundary", f"{a}-{b}-{n}"), n + 1
         boundary_refs.setdefault((a, b), boundary_ref)
-        boundary = {"bom-ref": boundary_ref, "type": "trust", "zones": [ref("trust-zone", a), ref("trust-zone", b)]}
+        boundary = {"refId": boundary_ref, "type": "trust", "zones": [ref("trust-zone", a), ref("trust-zone", b)]}
         crossing, boundary_props = {}, []
         if "authentication_methods" in tb:
             crossing["authentication"] = [AUTHENTICATION[m] for m in dedupe(tb["authentication_methods"], boundary_props, "authentication-methods")]
@@ -365,7 +363,7 @@ def to_cyclonedx(tm):
 
     bp["actors"] = []
     for a in tm["actors"]:
-        actor = {"bom-ref": ref("actor", a["symbolic_name"]), "party": json.loads(json.dumps(ACTOR_PARTY[a["type"]])),
+        actor = {"refId": ref("actor", a["symbolic_name"]), "party": json.loads(json.dumps(ACTOR_PARTY[a["type"]])),
                  "description": a["description"], "zone": ref("trust-zone", a["trust_zone"]),
                  "properties": [prop("title", a["title"])]}
         if "permissions" in a:
@@ -375,19 +373,19 @@ def to_cyclonedx(tm):
     bp["assets"] = []
     children = {}
     for c in tm["components"]:
-        asset = {"bom-ref": ref("component", c["symbolic_name"]), "type": "component", "name": c["title"],
+        asset = {"refId": ref("component", c["symbolic_name"]), "type": "component", "name": c["title"],
                  "description": c["description"], "zone": ref("trust-zone", c["trust_zone"])}
         if "repo_link" in c:
             asset["externalReferences"] = [{"type": "vcs", "url": c["repo_link"]}]
         if "parent_component" in c:
-            children.setdefault(c["parent_component"], []).append(asset["bom-ref"])
+            children.setdefault(c["parent_component"], []).append(asset["refId"])
         bp["assets"].append(asset)
     if children:
         bp["relationships"] = [{"ref": ref("component", p), "contains": kids} for p, kids in children.items()]
 
     bp["dataStores"] = []
     for s in tm["data_stores"]:
-        store = {"bom-ref": ref("data-store", s["symbolic_name"]), "name": s["title"],
+        store = {"refId": ref("data-store", s["symbolic_name"]), "name": s["title"],
                  "description": s["description"], "type": DATA_STORE_TYPE[s["type"]]}
         put(store, "vendor", s.get("vendor"))
         put(store, "product", s.get("product"))
@@ -396,7 +394,7 @@ def to_cyclonedx(tm):
 
     bp["dataSets"] = []
     for s in tm["data_sets"]:
-        data_set = {"bom-ref": ref("data-set", s["symbolic_name"]), "name": s["title"], "description": s["description"]}
+        data_set = {"refId": ref("data-set", s["symbolic_name"]), "name": s["title"], "description": s["description"]}
         set_props = []
         placements = []
         for p in dedupe(s["placements"], set_props, "placements"):
@@ -419,7 +417,7 @@ def to_cyclonedx(tm):
     bp["flows"] = []
     for f in tm["data_flows"]:
         flow_props = []
-        flow = {"bom-ref": ref("data-flow", f["symbolic_name"]), "name": f["title"], "description": f["description"],
+        flow = {"refId": ref("data-flow", f["symbolic_name"]), "name": f["title"], "description": f["description"],
                 "type": "data",
                 "source": typed_ref(f["source"], f, "source", flow_props),
                 "destination": typed_ref(f["destination"], f, "destination", flow_props),
@@ -432,7 +430,7 @@ def to_cyclonedx(tm):
     if "assumptions" in tm:
         bp["assumptions"] = []
         for i, a in enumerate(tm["assumptions"], 1):
-            assumption = {"bom-ref": ref("assumption", i), "description": a["description"],
+            assumption = {"refId": ref("assumption", i), "description": a["description"],
                           "validity": ASSUMPTION_VALIDITY[a["validity"]]}
             topics = a.get("topics")
             if topics:
@@ -440,7 +438,7 @@ def to_cyclonedx(tm):
                 assumption["topic"] = first if first in ASSUMPTION_TOPICS else {"name": first}
             if topics is not None and len(topics) != 1:
                 # The CycloneDX assumption has one topic and no properties.
-                bp_props.append(prop("assumption-topics", json.dumps({"assumption": assumption["bom-ref"], "topics": topics})))
+                bp_props.append(prop("assumption-topics", json.dumps({"assumption": assumption["refId"], "topics": topics})))
             bp["assumptions"].append(assumption)
 
     bp["properties"] = bp_props
@@ -468,7 +466,7 @@ def to_cyclonedx(tm):
     if "threat_personas" in tm:
         profiles = []
         for p in tm["threat_personas"]:
-            profile = {"bom-ref": ref("threat-persona", p["symbolic_name"]), "name": p["title"],
+            profile = {"refId": ref("threat-persona", p["symbolic_name"]), "name": p["title"],
                        "description": p["description"]}
             put(profile, "sophistication", SOPHISTICATION.get(p["skill_level"]))
             profile["skillSet"] = [p["skill_level"]]
@@ -496,7 +494,7 @@ def to_cyclonedx(tm):
         threats, scenarios = [], []
         for t in tm["threats"]:
             threat_props = []
-            threat = {"bom-ref": ref("threat", t["symbolic_name"]), "name": t["title"], "description": t["description"]}
+            threat = {"refId": ref("threat", t["symbolic_name"]), "name": t["title"], "description": t["description"]}
             sources = t["sources"]
             if sources:
                 threat["origin"] = THREAT_SOURCE[sources[0]]
@@ -509,10 +507,10 @@ def to_cyclonedx(tm):
                     if key not in patterns:
                         same_id = sum(1 for k in patterns if k[0] == key[0])
                         pattern_ref = f"ap-capec-{key[0]}" + (f"-{same_id + 1}" if same_id else "")
-                        patterns[key] = {"bom-ref": pattern_ref, "capecId": key[0], "name": key[1] or f"CAPEC-{key[0]}"}
+                        patterns[key] = {"refId": pattern_ref, "capecId": key[0], "name": key[1] or f"CAPEC-{key[0]}"}
                         if key[1] is None:
                             section_props.append(prop("untitled-attack-pattern", pattern_ref))
-                    refs.append(patterns[key]["bom-ref"])
+                    refs.append(patterns[key]["refId"])
                 threat["attackPatterns"] = unique(refs, "attack_mechanisms")
             if "weaknesses" in t:
                 weaknesses = []
@@ -521,29 +519,27 @@ def to_cyclonedx(tm):
                         weaknesses.append(w)
                 if weaknesses != t["weaknesses"]:
                     threat_props.append(prop("weaknesses", json.dumps(t["weaknesses"])))
-                threat["weaknesses"] = [{"cweId": w["cwe_id"]} for w in weaknesses]
-                # A CycloneDX weakness holds a cweId or a name, never both, so
-                # the title rides on a link to the CWE definition instead.
-                cwe_links = [{"type": "documentation", "url": CWE_URL.format(w["cwe_id"]),
-                              "comment": f"CWE-{w['cwe_id']}: {w['cwe_title']}"}
-                             for w in weaknesses if "cwe_title" in w]
-                if cwe_links:
-                    threat["externalReferences"] = cwe_links
+                # A CycloneDX 2.0 weakness carries the CWE identifier and its title together.
+                threat["weaknesses"] = []
+                for w in weaknesses:
+                    weakness = {"identifiers": [{"scheme": "cwe", "value": f"CWE-{w['cwe_id']}"}]}
+                    put(weakness, "name", w.get("cwe_title"))
+                    threat["weaknesses"].append(weakness)
             if "components_affected" in t:
-                threat["affectedAssets"] = [ref("component", c) for c in dedupe(t["components_affected"], threat_props, "components-affected")]
+                threat["affects"] = [ref("component", c) for c in dedupe(t["components_affected"], threat_props, "components-affected")]
             if mitigations.get(t["symbolic_name"]):
                 threat["mitigations"] = mitigations[t["symbolic_name"]]
             threat["properties"] = threat_props
             threats.append(drop_empty_properties(threat))
 
-            scenario = {"bom-ref": ref("scenario", t["symbolic_name"]), "name": t["title"], "event": t["event"],
-                        "threats": [threat["bom-ref"]], "threatProfile": ref("threat-persona", t["threat_persona"])}
+            scenario = {"refId": ref("scenario", t["symbolic_name"]), "name": t["title"], "event": t["event"],
+                        "threats": [threat["refId"]], "threatProfile": ref("threat-persona", t["threat_persona"])}
             persona = personas.get(t["threat_persona"])
             if persona:
                 scenario["accessLevel"] = SCENARIO_ACCESS_LEVEL[persona["access_level"]]
             scenarios.append(scenario)
         unique(threat_names, "threat symbolic names")
-        bom["threats"] = {"threats": threats, "scenarios": scenarios, "attackPatterns": list(patterns.values())}
+        bom["threats"] = {"threats": threats, "threatScenarios": scenarios, "attackPatterns": list(patterns.values())}
         if section_props:
             bom["threats"]["properties"] = section_props
 
@@ -551,7 +547,7 @@ def to_cyclonedx(tm):
         bom["controls"] = []
         for c in controls:
             control_ref = ref("control", c["symbolic_name"])
-            control = {"bom-ref": control_ref, "name": c["title"], "description": c["description"],
+            control = {"refId": control_ref, "name": c["title"], "description": c["description"],
                        "status": CONTROL_STATUS[c["status"]]}
             control["properties"] = [prop("priority", c["priority"])]
             if "trust_boundary" in c:
@@ -559,7 +555,7 @@ def to_cyclonedx(tm):
                 if pair in boundary_refs:
                     control["appliesTo"] = [boundary_refs[pair]]
                 else:
-                    # A boundary the model never declares has no bom-ref to point at.
+                    # A boundary the model never declares has no refId to point at.
                     control["properties"].append(prop("trust-boundary", json.dumps(c["trust_boundary"])))
             # A CycloneDX control cannot name the threats it mitigates, so the
             # link starts from the control as a custom blueprint relationship,
@@ -574,11 +570,11 @@ def to_cyclonedx(tm):
         risks = []
         for r in tm["risks"]:
             risk_props = []
-            risk = {"bom-ref": ref("risk", r["symbolic_name"]), "name": r["title"], "statement": r["description"],
+            risk = {"refId": ref("risk", r["symbolic_name"]), "name": r["title"], "statement": r["description"],
                     "relatedThreats": [ref("threat", t) for t in dedupe(r["threats"], risk_props, "threats")],
                     "inherentRisk": {
                         "likelihood": {"level": LIKELIHOOD[r["likelihood"]]},
-                        "impact": {"level": IMPACT[r["impact"]], "description": r["impact_description"]},
+                        "impacts": [{"level": IMPACT[r["impact"]], "description": r["impact_description"]}],
                         "score": {"level": RISK_LEVEL[r["level"]], "score": r["score"], "methodology": "qualitative-matrix"},
                     }}
             if RISK_LEVEL_EXACT.get(RISK_LEVEL[r["level"]]) != r["level"]:
@@ -648,15 +644,15 @@ def to_native(bom):
             d["source"] = v["attachment"]["content"]
             tm["diagrams"].append(d)
 
-    tm["trust_zones"] = [{"symbolic_name": unref("trust-zone", z["bom-ref"]), "title": z["name"],
+    tm["trust_zones"] = [{"symbolic_name": unref("trust-zone", z["refId"]), "title": z["name"],
                           "description": z["description"]} for z in bp.get("zones", [])]
 
     tm["trust_boundaries"] = []
-    boundary_zones = {}  # bom-ref -> the boundary's zone pair, for controls
+    boundary_zones = {}  # refId -> the boundary's zone pair, for controls
     for b in bp.get("boundaries", []):
         zone_a, zone_b = (unref("trust-zone", z) for z in b["zones"])
         tb = {"trust_zone_a": zone_a, "trust_zone_b": zone_b}
-        boundary_zones[b["bom-ref"]] = dict(tb)
+        boundary_zones[b["refId"]] = dict(tb)
         crossing = b.get("crossingRequirements", {})
         if "authorization" in crossing:
             tb["access_control_methods"] = verbatim(b, "access-control-methods", [
@@ -672,7 +668,7 @@ def to_native(bom):
     for a in bp.get("actors", []):
         party = a["party"]
         actor_type = "system" if "system" in party else ARCHETYPE_REV[party["persona"]["archetype"]]
-        actor = {"symbolic_name": unref("actor", a["bom-ref"]), "title": prop_of(a, "title"),
+        actor = {"symbolic_name": unref("actor", a["refId"]), "title": prop_of(a, "title"),
                  "description": a["description"], "type": actor_type}
         if "permissions" in a:
             actor["permissions"] = a["permissions"][0]
@@ -696,9 +692,9 @@ def to_native(bom):
     for c in bp.get("assets", []):
         if c.get("type") != "component":
             kind = f"an asset of type {c['type']!r}" if "type" in c else "an asset referencing a BOM component"
-            raise ConversionError(f"{c['bom-ref']!r} is {kind}; library components have no type")
-        component = {"symbolic_name": unref("component", c["bom-ref"]), "title": c["name"], "description": c["description"]}
-        put(component, "parent_component", parents.get(c["bom-ref"]))
+            raise ConversionError(f"{c['refId']!r} is {kind}; library components have no type")
+        component = {"symbolic_name": unref("component", c["refId"]), "title": c["name"], "description": c["description"]}
+        put(component, "parent_component", parents.get(c["refId"]))
         component["trust_zone"] = unref("trust-zone", c["zone"])
         for ext_ref in c.get("externalReferences", []):
             if ext_ref["type"] == "vcs":
@@ -707,7 +703,7 @@ def to_native(bom):
 
     tm["data_stores"] = []
     for s in bp.get("dataStores", []):
-        store = {"symbolic_name": unref("data-store", s["bom-ref"]), "title": s["name"], "description": s["description"],
+        store = {"symbolic_name": unref("data-store", s["refId"]), "title": s["name"], "description": s["description"],
                  "type": lookup(DATA_STORE_TYPE_REV, s["type"], "data store type")}
         put(store, "vendor", s.get("vendor"))
         put(store, "product", s.get("product"))
@@ -716,7 +712,7 @@ def to_native(bom):
 
     tm["data_sets"] = []
     for s in bp.get("dataSets", []):
-        data_set = {"symbolic_name": unref("data-set", s["bom-ref"]), "title": s["name"], "description": s["description"]}
+        data_set = {"symbolic_name": unref("data-set", s["refId"]), "title": s["name"], "description": s["description"]}
         placements = []
         for p in s.get("placements", []):
             placement = {"data_store": unref("data-store", p["dataStore"])}
@@ -736,9 +732,9 @@ def to_native(bom):
     tm["data_flows"] = []
     for f in bp.get("flows", []):
         if f["type"] != "data":
-            raise ConversionError(f"flow {f['bom-ref']!r} is a {f['type']!r} flow; the library format only has data flows")
+            raise ConversionError(f"flow {f['refId']!r} is a {f['type']!r} flow; the library format only has data flows")
         tm["data_flows"].append({
-            "symbolic_name": unref("data-flow", f["bom-ref"]), "title": f["name"], "description": f["description"],
+            "symbolic_name": unref("data-flow", f["refId"]), "title": f["name"], "description": f["description"],
             "source": untyped_ref(f["source"], f, "source"),
             "destination": untyped_ref(f["destination"], f, "destination"),
             "has_sensitive_data": bool(f.get("dataProfiles")),
@@ -753,8 +749,8 @@ def to_native(bom):
         tm["assumptions"] = []
         for a in bp["assumptions"]:
             assumption = {"description": a["description"]}
-            if a["bom-ref"] in topics_by_ref:
-                assumption["topics"] = topics_by_ref[a["bom-ref"]]
+            if a["refId"] in topics_by_ref:
+                assumption["topics"] = topics_by_ref[a["refId"]]
             elif "topic" in a:
                 topic = a["topic"]
                 assumption["topics"] = [topic["name"] if isinstance(topic, dict) else topic]
@@ -764,10 +760,10 @@ def to_native(bom):
     if "threatProfiles" in bom.get("profiles", {}):
         for p in bom["profiles"]["threatProfiles"]:
             if "skillSet" not in p or prop_of(p, "applicability-to-org") is None:
-                raise ConversionError(f"threat profile {p['bom-ref']!r} has no skill level or applicability; "
+                raise ConversionError(f"threat profile {p['refId']!r} has no skill level or applicability; "
                                       "library threat personas require both")
         tm["threat_personas"] = [{
-            "symbolic_name": unref("threat-persona", p["bom-ref"]), "title": p["name"], "description": p["description"],
+            "symbolic_name": unref("threat-persona", p["refId"]), "title": p["name"], "description": p["description"],
             "is_person": json.loads(prop_of(p, "is-person")),
             "skill_level": p["skillSet"][0],
             "access_level": prop_of(p, "access-level"),
@@ -777,18 +773,18 @@ def to_native(bom):
 
     section = bom.get("threats")
     if section is not None:
-        patterns = {p["bom-ref"]: p for p in section.get("attackPatterns", [])}
+        patterns = {p["refId"]: p for p in section.get("attackPatterns", [])}
         untitled = set(props_of(section, "untitled-attack-pattern"))
-        scenarios = {s["threats"][0]: s for s in section.get("scenarios", [])}
+        scenarios = {s["threats"][0]: s for s in section.get("threatScenarios", [])}
         tm["threats"] = []
         for t in section.get("threats", []):
-            scenario = scenarios[t["bom-ref"]]
-            threat = {"symbolic_name": unref("threat", t["bom-ref"]), "title": t["name"], "description": t["description"]}
-            if "affectedAssets" in t:
-                others = [a for a in t["affectedAssets"] if not a.startswith("asset-")]
+            scenario = scenarios[t["refId"]]
+            threat = {"symbolic_name": unref("threat", t["refId"]), "title": t["name"], "description": t["description"]}
+            if "affects" in t:
+                others = [a for a in t["affects"] if not a.startswith("asset-")]
                 if others:
-                    raise ConversionError(f"threat {t['bom-ref']!r} affects {others}; library threats can only affect components")
-                threat["components_affected"] = verbatim(t, "components-affected", [unref("component", c) for c in t["affectedAssets"]])
+                    raise ConversionError(f"threat {t['refId']!r} affects {others}; library threats can only affect components")
+                threat["components_affected"] = verbatim(t, "components-affected", [unref("component", c) for c in t["affects"]])
             threat["threat_persona"] = unref("threat-persona", scenario["threatProfile"])
             threat["event"] = scenario["event"]
             sources = prop_of(t, "sources")
@@ -797,7 +793,7 @@ def to_native(bom):
                 mechanisms = []
                 for pattern_ref in t["attackPatterns"]:
                     if not pattern_ref.startswith("ap-capec-"):
-                        raise ConversionError(f"threat {t['bom-ref']!r} uses {pattern_ref!r}; library attack mechanisms are CAPEC only")
+                        raise ConversionError(f"threat {t['refId']!r} uses {pattern_ref!r}; library attack mechanisms are CAPEC only")
                     pattern = patterns[pattern_ref]
                     mechanism = {"capec_id": pattern["capecId"]}
                     if pattern_ref not in untitled:
@@ -805,12 +801,13 @@ def to_native(bom):
                     mechanisms.append(mechanism)
                 threat["attack_mechanisms"] = verbatim(t, "attack-mechanisms", mechanisms)
             if "weaknesses" in t:
-                titles = {int(m.group(1)): m.group(2) for m in (CWE_TITLE.match(e.get("comment", ""))
-                          for e in t.get("externalReferences", []) if e["url"].startswith(CWE_URL.format("")[:-5])) if m}
                 weaknesses = []
                 for w in t["weaknesses"]:
-                    weakness = {"cwe_id": w["cweId"]}
-                    put(weakness, "cwe_title", titles.get(w["cweId"]))
+                    cwe = [i["value"] for i in w.get("identifiers", []) if i["scheme"] == "cwe"]
+                    if len(cwe) != 1 or set(w) - {"identifiers", "name"} or len(w["identifiers"]) != 1:
+                        raise ConversionError(f"threat {t['refId']!r} has a weakness that is not exactly one CWE")
+                    weakness = {"cwe_id": int(cwe[0].removeprefix("CWE-"))}
+                    put(weakness, "cwe_title", w.get("name"))
                     weaknesses.append(weakness)
                 threat["weaknesses"] = verbatim(t, "weaknesses", weaknesses)
             tm["threats"].append(threat)
@@ -818,7 +815,7 @@ def to_native(bom):
     if "controls" in bom:
         tm["controls"] = []
         for c in bom["controls"]:
-            control_ref = c["bom-ref"]
+            control_ref = c["refId"]
             control = {"symbolic_name": unref("control", control_ref), "title": c["name"], "description": c["description"],
                        "threats": verbatim(c, "threats", mitigated.get(control_ref, []))}
             if "appliesTo" in c:
@@ -837,11 +834,11 @@ def to_native(bom):
         for r in bom["risks"].get("risks", []):
             inherent = r["inherentRisk"]
             tm["risks"].append({
-                "symbolic_name": unref("risk", r["bom-ref"]), "title": r["name"], "description": r["statement"],
+                "symbolic_name": unref("risk", r["refId"]), "title": r["name"], "description": r["statement"],
                 "threats": verbatim(r, "threats", [unref("threat", t) for t in r.get("relatedThreats", [])]),
                 "likelihood": lookup(LIKELIHOOD_REV, inherent["likelihood"]["level"], "likelihood"),
-                "impact": lookup(IMPACT_REV, inherent["impact"]["level"], "impact"),
-                "impact_description": inherent["impact"]["description"],
+                "impact": lookup(IMPACT_REV, inherent["impacts"][0]["level"], "impact"),
+                "impact_description": inherent["impacts"][0]["description"],
                 "score": int(inherent["score"]["score"]),
                 "level": prop_of(r, "risk-level") or RISK_LEVEL_EXACT[inherent["score"]["level"]],
             })

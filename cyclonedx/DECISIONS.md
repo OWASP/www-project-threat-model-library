@@ -3,7 +3,11 @@
 Decisions taken while building the CycloneDX 2.0 profile for the OWASP Threat Model Library.
 Newest status first, then decisions in the order they were made.
 
-## Status (2026-10-13)
+## Status (2026-11-29)
+
+- **Moved to upstream (2026-11-29):** the profile is now built from upstream CycloneDX `2.0-dev`
+  (decision 19). Both examples and all six library models validate against it, and the six still
+  convert back unchanged.
 
 - **For discussion:** the pull request that adds this profile is opened to discuss the schema, not
   to merge it as final. Nothing here is agreed yet.
@@ -22,20 +26,22 @@ Newest status first, then decisions in the order they were made.
 
 ## Decisions
 
-### 1. Build from the parity branch of the CycloneDX fork
+### 1. Build from upstream CycloneDX 2.0-dev
 
 The CycloneDX models come from
-[`P3tra-WP/specification`](https://github.com/P3tra-WP/specification), branch
-`2.0-dev-threatmodeling-library-parity`, commit `7973584` (16 September 2026). That is the newest
-threat-modelling work, including the `inScope` flags. The commit is pinned in `build-schema.sh`.
+[`CycloneDX/specification`](https://github.com/CycloneDX/specification), branch `2.0-dev`, commit
+`af522c0` (27 November 2026), pinned in `build-schema.sh`. CycloneDX 2.0 is not released and
+`master` (1.7) has no TM-BOM, so `2.0-dev` is the current reference. It includes the library parity
+work (PR #1034, approved by TC54). Until 2026-11-29 the profile was built from the fork
+`P3tra-WP/specification` at `7973584` (16 September 2026); see decision 19.
 
-### 2. Bundle with the fork's own bundler, and make the bundle self-contained
+### 2. Bundle with CycloneDX's own bundler, and make the bundle self-contained
 
-The schema is bundled with the fork's `tools/src/main/js/bundler`, so it matches how CycloneDX
+The schema is bundled with CycloneDX's `tools/src/main/js/bundler`, so it matches how CycloneDX
 builds its own schemas. The SPDX, behaviour taxonomy and cryptography definition schemas are
-bundled in as well. The previous bundle left 8 `$ref`s pointing at `../specification/schema/…`, a
-path that only existed on the author's machine, so it failed to compile in a strict validator.
-The rebuild is reproducible: running `build-schema.sh` again gives a byte-identical file.
+bundled in as well, and the build fails if any `$ref` is left external. The bundler targets
+Node.js 24.2+; `build-schema.sh` calls its exported `main()` with a `RegExp.escape` polyfill so
+Node.js 22 works too. Running `build-schema.sh` again gives a byte-identical file.
 
 ### 3. One schema, one folder
 
@@ -52,8 +58,8 @@ Specifically:
 
 - exactly one blueprint;
 - enums limited to the values the mapping uses;
-- `bom-ref`s in the form `<prefix>-<symbolic-name>`, so references always convert back (see the
-  bom-ref naming entry under decision 18);
+- `refId`s in the form `<prefix>-<symbolic-name>`, so references always convert back (see the
+  refId naming entry under decision 18);
 - required library properties enforced, with their allowed values.
 
 JSON Schema cannot check that a reference resolves, or that each threat has exactly one scenario;
@@ -83,7 +89,7 @@ CycloneDX lists must not contain duplicates. When a library list does, the Cyclo
 the de-duplicated list and the exact original goes into a property. Husky AI has one such case: a
 trust boundary that lists `password` twice.
 
-### 8. CWE titles ride on a link to the CWE page
+### 8. CWE titles ride on a link to the CWE page (superseded by decision 19)
 
 A CycloneDX `weakness` holds either a `cweId` or a `name`, never both, and CycloneDX 1.7 stored
 CWEs as bare integers. Each CWE title therefore goes on the threat as a `documentation` external
@@ -125,7 +131,7 @@ relationships.
 
 ### 12. Threats are split into a threat and a scenario
 
-Following the parity commit, each library threat becomes a CycloneDX threat plus one scenario. The
+Following the parity commit, each library threat becomes a CycloneDX threat plus one threat scenario. The
 scenario holds the triggering `event` and the threat persona (`threatProfile`). Threat sources map
 one-to-one to `origin`, using the NIST SP 800-30 types.
 
@@ -182,7 +188,7 @@ tested against the profile; gaps are being worked through one at a time.
   with an error, because the library format only has data flows.
 - **Relationships (2026-10-13):** every predefined CycloneDX relationship kind (`aggregates`,
   `associates`, `composes`, `contains`, `dependsOn`, `generalizes`, `realizes`, `serves`) is
-  allowed between any modelled elements, referenced by bom-ref. LF AI uses `aggregates` for
+  allowed between any modelled elements, referenced by refId. LF AI uses `aggregates` for
   zone membership and `composes` for an agentic framework's parts. The only custom kind is a
   control's `mitigates` link. Converting back keeps component-contains-component as
   `parent_component`; any other relationship stops with an error.
@@ -199,7 +205,7 @@ tested against the profile; gaps are being worked through one at a time.
   (LF AI's universal controls). Converting back only accepts a single trust boundary, which is all
   a library control can hold; anything else stops with an error. Before this change the converter
   skipped other targets without saying so; that is fixed.
-- **Where threats sit (2026-10-13):** `threat.affectedAssets` accepts any modelled element (assets
+- **Where threats sit (2026-10-13):** `threat.affects` (`affectedAssets` before decision 19) accepts any modelled element (assets
   of any type, flows, data stores, data sets, zones), so LF AI threats located on a flow ("between
   the assistant plugin and the backend") or a data asset fit. Converting back accepts components
   only, as the library's `components_affected` does; anything else stops with an error.
@@ -228,7 +234,7 @@ tested against the profile; gaps are being worked through one at a time.
   LF AI's 51 threats (T08, T10–T29, T44–T46) have a blank Action column, but each has a threat
   statement containing the action and a NIST SP 800-30 threat event, so LF AI fills `event` from
   those. Missing data to add, not data loss.
-- **bom-ref naming (2026-10-13):** bom-refs follow the style of the CycloneDX examples in the fork
+- **refId naming (2026-10-13):** refIds (`bom-ref`s before decision 19) follow the style of the CycloneDX examples in the fork
   (`zone-dmz`, `df-login`, `act-customer`): lowercase, `<prefix>-<symbolic-name>`. This replaces the
   earlier `<kind>:<name>` colon style. Prefixes: `zone`, `bnd` (trust boundary), `act` (actor),
   `asset`, `store` (data store), `dataset`, `flow`, `asm` (assumption), `tp` (threat persona),
@@ -237,7 +243,7 @@ tested against the profile; gaps are being worked through one at a time.
   IDs are lowercase: LF AI's `T01` becomes `threat-t01`, with "T01" kept in the threat's name if
   wanted. Sub use cases need no ID segment, because each use case already lists its flows; LF AI's
   `flow:1a:agent-authenticates` becomes `flow-1a-agent-authenticates`. Because zone names contain
-  hyphens, a trust boundary's zones are read from the boundary itself, not its bom-ref; a control
+  hyphens, a trust boundary's zones are read from the boundary itself, not its refId; a control
   naming an undeclared zone pair keeps that pair in a property.
 - **Zone types (2026-10-13):** no change; zones stay `type: trust`. LF AI's Internal, External SaaS
   and External Cloud zones are trust zones.
@@ -248,7 +254,7 @@ tested against the profile; gaps are being worked through one at a time.
   and `malicious-intent`; the exact NIST label, such as "Supplier", can go in the persona's name or
   description. The AI-generated source, event and impact justifications become `annotations` on the
   threat, with the AI tool as annotator. NIST adverse impacts are handled with scenario impact.
-- **Scenario impact (2026-10-13):** no schema change; use CycloneDX's native `scenario.impact`.
+- **Scenario impact (2026-10-13, superseded by decision 19):** no schema change; use CycloneDX's native `scenario.impact`.
   LF AI's impact text goes in `impact.description` and each NIST adverse impact in
   `impact.categories` as a custom `{"name": "HARM TO ASSETS - Loss of intellectual property"}`.
   CycloneDX requires an impact `level` (negligible, low, moderate, major, catastrophic), so **LF AI
@@ -323,16 +329,44 @@ tested against the profile; gaps are being worked through one at a time.
   has a home in the schema. The only LF AI data still needing their input is data they have not
   recorded yet: actor titles and zones, scenario events for 24 threats, and impact ratings.
 
+### 19. Move to upstream CycloneDX 2.0-dev (2026-11-29)
+
+CycloneDX is the format of record: library and LF AI data are transformed into upstream CycloneDX,
+and the profile only adds rules on top. The fork snapshot predated two upstream changes: the
+5 October alignment of the threat and risk models with ISO 31000, ISO/SAE 21434 and ISO 26262, and
+the rename of `bom-ref` to `refId`. The profile, converter and examples now follow upstream:
+
+| Fork snapshot | Upstream 2.0-dev |
+|---|---|
+| `bom-ref` | `refId` |
+| `threats.scenarios` | `threats.threatScenarios` |
+| `threat.affectedAssets` | `threat.affects` |
+| top-level `components` | `inventories`; reusable declarations (targets of `componentRef`) in `definitions.components` |
+| `inherentRisk.impact` | `inherentRisk.impacts[]` (library risks have exactly one) |
+| `weakness.cweId`, title on a CWE link | `weakness.identifiers[{"scheme": "cwe", "value": "CWE-<id>"}]` and `weakness.name` |
+| `scenario.impact` | a damage scenario in `risks.damageScenarios`, linked from `threatScenario.damageScenarios` |
+
+- **Weaknesses:** a weakness now holds a CWE identifier and its title together, so decision 8's
+  CWE documentation links are gone. Converting back needs exactly one CWE identifier per weakness.
+- **Harm:** upstream splits a threat into a threat scenario (how, and how likely), a damage scenario
+  (the harm) and a risk (the two paired and rated). A threat scenario may link to zero or more damage
+  scenarios. LF AI's 51 scenario impacts became 51 damage scenarios (`ds-<name>`), each linked from
+  its threat scenario, with level, text and NIST adverse impact categories unchanged. Library models
+  have no scenario harm, so they are unaffected; their risk impact stays on the risk.
+- **Risk data is optional:** the `risks` section may hold only damage scenarios; a risk, when
+  present, still needs the full inherent rating.
+- **Build:** see decisions 1 and 2.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
-2. A `weakness` cannot hold both a `cweId` and a name.
+2. ~~A `weakness` cannot hold both a `cweId` and a name.~~ Resolved upstream (decision 19).
 3. Threat profiles cannot record malicious intent, person or automated, access level or
    applicability.
 4. Persona-type actors cannot have a name.
 5. No criticality, exposure, tier or data sensitivity for the system as a whole; `blueprint.scope`
    is the natural place.
 6. `riskScore.level` has five values; the library matrix has six bands.
-7. The fork's bundler skips its own validation on 2020-12 schemas, and its default bundle keeps
-   relative external `$ref`s.
+7. ~~The fork's bundler skips its own validation on 2020-12 schemas, and its default bundle keeps
+   relative external `$ref`s.~~ Resolved: built with upstream's bundler (decision 2).
 8. A control cannot say which threats it mitigates; the link only exists as `threat.mitigations`.

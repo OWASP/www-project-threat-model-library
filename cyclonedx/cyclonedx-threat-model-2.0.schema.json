@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/OWASP/www-project-threat-model-library/blob/main/cyclonedx/cyclonedx-threat-model-2.0.schema.json",
-  "$comment": "Source schema for the OWASP Threat Model Library CycloneDX 2.0 profile. The CycloneDX models it references come from the specification fork pinned in build-schema.sh; run that script to regenerate the bundled schema. Do not edit the bundled file by hand.",
+  "$comment": "Source schema for the OWASP Threat Model Library CycloneDX 2.0 profile. The CycloneDX models it references come from the CycloneDX 2.0-dev commit pinned in build-schema.sh; run that script to regenerate the bundled schema. Do not edit the bundled file by hand.",
   "type": "object",
   "title": "OWASP Threat Model Library CycloneDX 2.0 Schema",
   "description": "A CycloneDX 2.0 profile for OWASP Threat Model Library documents. It is CycloneDX 2.0 plus rules that require every element threat-model.schema.json requires, so any valid document converts back to the library format without loss. See cyclonedx/README.md and scripts/cyclonedx_convert.py.",
@@ -46,7 +46,7 @@
     "metadata": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-metadata-2.0.schema.json#/$defs/metadata"
+          "$ref": "modules/cyclonedx-metadata-2.0.schema.json#/$defs/metadata"
         },
         {
           "required": [
@@ -68,28 +68,28 @@
       ],
       "description": "Threat-model metadata. At least one tool component is required."
     },
-    "components": {
-      "$ref": "model/cyclonedx-component-2.0.schema.json#/$defs/components"
+    "inventories": {
+      "$ref": "modules/cyclonedx-component-2.0.schema.json#/$defs/inventories"
     },
     "dependencies": {
-      "$ref": "model/cyclonedx-dependency-2.0.schema.json#/$defs/dependencies"
+      "$ref": "modules/cyclonedx-dependency-2.0.schema.json#/$defs/dependencies"
     },
     "compositions": {
-      "$ref": "model/cyclonedx-composition-2.0.schema.json#/$defs/compositions"
+      "$ref": "modules/cyclonedx-composition-2.0.schema.json#/$defs/compositions"
     },
     "vulnerabilities": {
-      "$ref": "model/cyclonedx-vulnerability-2.0.schema.json#/$defs/vulnerabilities"
+      "$ref": "modules/cyclonedx-vulnerability-2.0.schema.json#/$defs/vulnerabilities"
     },
     "threats": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-threat-2.0.schema.json#/$defs/threats"
+          "$ref": "modules/cyclonedx-threat-2.0.schema.json#/$defs/threats"
         },
         {
           "type": "object",
           "required": [
             "threats",
-            "scenarios"
+            "threatScenarios"
           ],
           "properties": {
             "threats": {
@@ -97,7 +97,7 @@
                 "$ref": "#/$defs/threat"
               }
             },
-            "scenarios": {
+            "threatScenarios": {
               "items": {
                 "$ref": "#/$defs/scenario"
               }
@@ -115,18 +115,15 @@
           }
         }
       ],
-      "description": "Threats, one scenario per threat (holding its persona and event), and the CAPEC attack patterns they use."
+      "description": "Threats, one threat scenario per threat (holding its persona and event), and the CAPEC attack patterns they use."
     },
     "risks": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-risk-2.0.schema.json#/$defs/risks"
+          "$ref": "modules/cyclonedx-risk-2.0.schema.json#/$defs/risks"
         },
         {
           "type": "object",
-          "required": [
-            "risks"
-          ],
           "properties": {
             "risks": {
               "items": {
@@ -135,12 +132,13 @@
             }
           }
         }
-      ]
+      ],
+      "description": "Optional risk data: risks, damage scenarios, assessments. Risks need a full inherent rating."
     },
     "controls": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-control-2.0.schema.json#/$defs/controls"
+          "$ref": "modules/cyclonedx-control-2.0.schema.json#/$defs/controls"
         },
         {
           "items": {
@@ -150,21 +148,21 @@
       ]
     },
     "annotations": {
-      "$ref": "model/cyclonedx-annotation-2.0.schema.json#/$defs/annotations"
+      "$ref": "modules/cyclonedx-annotation-2.0.schema.json#/$defs/annotations"
     },
     "formulation": {
-      "$ref": "model/cyclonedx-formulation-2.0.schema.json#/$defs/formulation"
+      "$ref": "modules/cyclonedx-formulation-2.0.schema.json#/$defs/formulation"
     },
     "declarations": {
-      "$ref": "model/cyclonedx-declaration-2.0.schema.json#/$defs/declarations"
+      "$ref": "modules/cyclonedx-declaration-2.0.schema.json#/$defs/declarations"
     },
     "definitions": {
-      "$ref": "model/cyclonedx-definition-2.0.schema.json#/$defs/definitions"
+      "$ref": "modules/cyclonedx-definition-2.0.schema.json#/$defs/definitions"
     },
     "blueprints": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-blueprint-2.0.schema.json#/$defs/blueprints"
+          "$ref": "modules/cyclonedx-blueprint-2.0.schema.json#/$defs/blueprints"
         },
         {
           "minItems": 1,
@@ -179,7 +177,7 @@
     "profiles": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-profile-2.0.schema.json#/$defs/profiles"
+          "$ref": "modules/cyclonedx-profile-2.0.schema.json#/$defs/profiles"
         },
         {
           "type": "object",
@@ -198,15 +196,15 @@
       "description": "Threat personas, as threat profiles."
     },
     "citations": {
-      "$ref": "model/cyclonedx-citation-2.0.schema.json#/$defs/citations"
+      "$ref": "modules/cyclonedx-citation-2.0.schema.json#/$defs/citations"
     },
     "perspectives": {
-      "$ref": "model/cyclonedx-perspective-2.0.schema.json#/$defs/perspectives"
+      "$ref": "modules/cyclonedx-perspective-2.0.schema.json#/$defs/perspectives"
     },
     "properties": {
       "allOf": [
         {
-          "$ref": "model/cyclonedx-common-2.0.schema.json#/$defs/properties"
+          "$ref": "modules/cyclonedx-common-2.0.schema.json#/$defs/properties"
         },
         {
           "type": "array",
@@ -317,15 +315,15 @@
       ]
     },
     "externalReferences": {
-      "$ref": "model/cyclonedx-common-2.0.schema.json#/$defs/externalReferences"
+      "$ref": "modules/cyclonedx-common-2.0.schema.json#/$defs/externalReferences"
     },
     "signatures": {
-      "$ref": "model/cyclonedx-common-2.0.schema.json#/$defs/signatures"
+      "$ref": "modules/cyclonedx-common-2.0.schema.json#/$defs/signatures"
     }
   },
   "allOf": [
     {
-      "$ref": "model/cyclonedx-common-2.0.schema.json#/$defs/extensibleProperties"
+      "$ref": "modules/cyclonedx-common-2.0.schema.json#/$defs/extensibleProperties"
     }
   ],
   "unevaluatedProperties": false,
@@ -511,13 +509,13 @@
     "zone": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description",
         "type"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^zone-[0-9a-z-]+$"
         },
@@ -533,12 +531,12 @@
     "boundary": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "type",
         "zones"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^bnd-[0-9a-z-]+$"
         },
@@ -691,14 +689,14 @@
     "actor": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "party",
         "description",
         "zone",
         "properties"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^act-[0-9a-z-]+$"
         },
@@ -799,11 +797,11 @@
       "description": "A part of the system. Either an inline asset of any CycloneDX asset type (component, agent, model, tool, data, ...) with a name and description, or a reference to a BOM component such as an ML model with its model card. Every asset names its trust zone.",
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "zone"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^[a-z]+-[0-9a-z-]+$"
         },
@@ -976,14 +974,14 @@
     "dataStore": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description",
         "type",
         "zone"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^store-[0-9a-z-]+$"
         },
@@ -1011,13 +1009,13 @@
     "dataSet": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description",
         "placements"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^dataset-[0-9a-z-]+$"
         },
@@ -1207,7 +1205,7 @@
     "flow": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description",
         "type",
@@ -1215,7 +1213,7 @@
         "destination"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^flow-[0-9a-z-]+$"
         },
@@ -1339,12 +1337,12 @@
     "assumption": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "description",
         "validity"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^asm-[1-9][0-9]*$"
         },
@@ -1408,7 +1406,7 @@
     "blueprint": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "modelTypes",
         "scope",
@@ -1631,13 +1629,13 @@
     "threatProfile": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description",
         "properties"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^tp-[0-9a-z-]+$"
         },
@@ -1834,12 +1832,12 @@
     "threat": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^threat-[0-9a-z-]+$"
         },
@@ -1865,11 +1863,24 @@
         "weaknesses": {
           "items": {
             "required": [
-              "cweId"
-            ]
+              "identifiers"
+            ],
+            "properties": {
+              "identifiers": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "scheme": {
+                      "const": "cwe"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
-        "affectedAssets": {
+        "affects": {
           "type": "array",
           "description": "The modelled elements the threat affects: assets of any type, flows, data stores, data sets or zones.",
           "items": {
@@ -2140,14 +2151,14 @@
     "scenario": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "event",
         "threats",
         "threatProfile"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^ts-[0-9a-z-]+$"
         },
@@ -2174,7 +2185,7 @@
       "description": "An attack pattern from CAPEC (ap-capec-<id>, with a capecId), MITRE ATLAS (ap-atlas-<id>) or MITRE ATT&CK (ap-attack-<id>). ATLAS and ATT&CK patterns describe their technique in techniques, each with an id or a tactic; the exact MITRE ID, such as AML.T0051.001, goes in techniques[].id.",
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name"
       ],
       "oneOf": [
@@ -2183,7 +2194,7 @@
             "capecId"
           ],
           "properties": {
-            "bom-ref": {
+            "refId": {
               "type": "string",
               "pattern": "^ap-capec-[0-9]+(-[0-9]+)?$"
             }
@@ -2199,7 +2210,7 @@
             "techniques"
           ],
           "properties": {
-            "bom-ref": {
+            "refId": {
               "type": "string",
               "pattern": "^ap-atlas-[0-9a-z-]+$"
             },
@@ -2233,7 +2244,7 @@
             "techniques"
           ],
           "properties": {
-            "bom-ref": {
+            "refId": {
               "type": "string",
               "pattern": "^ap-attack-[0-9a-z-]+$"
             },
@@ -2262,14 +2273,14 @@
     "control": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "description",
         "status",
         "properties"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^control-[0-9a-z-]+$"
         },
@@ -2406,14 +2417,14 @@
     "risk": {
       "type": "object",
       "required": [
-        "bom-ref",
+        "refId",
         "name",
         "statement",
         "relatedThreats",
         "inherentRisk"
       ],
       "properties": {
-        "bom-ref": {
+        "refId": {
           "type": "string",
           "pattern": "^risk-[0-9a-z-]+$"
         },
@@ -2428,7 +2439,7 @@
           "type": "object",
           "required": [
             "likelihood",
-            "impact",
+            "impacts",
             "score"
           ],
           "properties": {
@@ -2445,21 +2456,26 @@
                 }
               }
             },
-            "impact": {
-              "type": "object",
-              "required": [
-                "level",
-                "description"
-              ],
-              "properties": {
-                "level": {
-                  "enum": [
-                    "negligible",
-                    "low",
-                    "moderate",
-                    "major",
-                    "catastrophic"
-                  ]
+            "impacts": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "level",
+                  "description"
+                ],
+                "properties": {
+                  "level": {
+                    "enum": [
+                      "negligible",
+                      "low",
+                      "moderate",
+                      "major",
+                      "catastrophic"
+                    ]
+                  }
                 }
               }
             },
