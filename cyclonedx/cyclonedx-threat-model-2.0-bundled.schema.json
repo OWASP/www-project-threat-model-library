@@ -22580,6 +22580,20 @@
                   },
                   "minContains": 0,
                   "maxContains": 1
+                },
+                {
+                  "contains": {
+                    "required": [
+                      "name"
+                    ],
+                    "properties": {
+                      "name": {
+                        "const": "org.owasp.threat-model-library.severity"
+                      }
+                    }
+                  },
+                  "minContains": 0,
+                  "maxContains": 1
                 }
               ],
               "items": {
@@ -22730,6 +22744,34 @@
                           ]
                         }
                       }
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "name"
+                      ],
+                      "properties": {
+                        "name": {
+                          "const": "org.owasp.threat-model-library.severity"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "value"
+                      ],
+                      "properties": {
+                        "value": {
+                          "enum": [
+                            "critical",
+                            "important",
+                            "moderate",
+                            "low"
+                          ]
+                        }
+                      },
+                      "description": "Optional per-threat severity from the OWASP Threat Modeling project's Threat Severity Chart (adapted from the Microsoft SDL bug bar). CycloneDX has no severity field on a threat."
                     }
                   }
                 ]

@@ -119,6 +119,7 @@ optional, and a document using them is CycloneDX only: the converter refuses to 
 | NIST SP 800-53, CSA AICM | `definitions.standards`, linked by `control.satisfies` |
 | Who, harm, NIST SP 800-30 | `threatScenario.actor`, `threatScenario.event`; harm as a damage scenario in `risks.damageScenarios`, linked from `threatScenario.damageScenarios` (optional); justifications as `annotations` |
 | AI-specific flag, technology layer | threat properties `ai-specific`, `threat-layer` |
+| Threat severity (OWASP Threat Severity Chart) | threat property `severity`: `critical`, `important`, `moderate`, `low` (at most one) |
 | Attack paths, review notes | `threats.attackPaths`, `annotations` |
 | Risk treatment | `risks.risks[].responses[]`: see below |
 
@@ -136,7 +137,8 @@ Record what was decided about a risk on the risk's responses, not on the threat.
 
 Likelihood belongs to the risk, paired with impact for a given business context
 (`inherentRisk`, `residualRisk`, `targetRisk`). It is not a property of the threat, so the profile
-does not document `threatScenario.likelihood` (see decision 20).
+does not document `threatScenario.likelihood` (see decision 20). For a per-threat rating, use
+the `severity` property (decision 21).
 
 ### Versions of a threat model
 

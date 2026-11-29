@@ -373,6 +373,17 @@ only (README, "Risk treatment" and "Versions of a threat model"); nothing become
   but the profile does not document it. A per-threat rating, where needed, is a severity from the
   OWASP Threat Modeling project's Threat Severity Chart.
 
+### 21. Optional threat severity property (2026-11-29)
+
+A threat may carry at most one property `org.owasp.threat-model-library.severity`, valued
+`critical`, `important`, `moderate` or `low`, as defined by the OWASP Threat Modeling project's
+Threat Severity Chart (adapted from the Microsoft SDL bug bar). It rates the threat by its nature
+and the access needed to trigger it, independent of business context, unlike risk likelihood.
+CycloneDX has no severity field on a threat, and `threat.categories` is limited to STRIDE, LINDDUN,
+MAESTRO and MITRE-ATTACK, so a namespaced property is the CycloneDX-valid home. Raised with the
+CycloneDX working group (item 9). Library threats have no severity, so converting back stops with
+an error for a threat that has one.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
@@ -386,3 +397,5 @@ only (README, "Risk treatment" and "Versions of a threat model"); nothing become
 7. ~~The fork's bundler skips its own validation on 2020-12 schemas, and its default bundle keeps
    relative external `$ref`s.~~ Resolved: built with upstream's bundler (decision 2).
 8. A control cannot say which threats it mitigates; the link only exists as `threat.mitigations`.
+9. Threats have no severity. Proposed: an optional `threat.severity` (critical, important,
+   moderate, low), as in the OWASP Threat Severity Chart (decision 21).
