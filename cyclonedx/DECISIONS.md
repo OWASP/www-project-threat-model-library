@@ -433,6 +433,18 @@ LF AI's TM-BOMs 1a and 1b validate except 17 scenarios with no threat source (ou
 failures, over-granted permissions); LF AI adds a non-malicious source to each. Their system BOM
 is not a threat model, so it is not a library file.
 
+### 25. OWASP Top 10 mappings are weakness categories (2026-11-29)
+
+Supersedes the OWASP LLM Top 10 part of decision 18's AI framework mappings. Tools need to filter
+and import these mappings, so they must be structured and schema-checked; a documentation link
+(ours) and a `lfai:catalogue-item` property (LF AI's) are neither. Upstream weaknesses can now be
+classified in any taxonomy, including a custom one with a name and URL, and a Top 10 entry is a
+class of weakness. Each mapping is a weakness on the threat whose category is the official ID;
+for the four OWASP taxonomy names in the README the schema checks the ID format. LF AI's catalogue
+keys map one-to-one, so their skill changes one output step. The 40 OWASP LLM links in the LF AI
+example were converted. IBM AI Risk Atlas and DASF stay documentation links. Asked CycloneDX for
+predefined OWASP taxonomies (item 10).
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
@@ -448,3 +460,5 @@ is not a threat model, so it is not a library file.
 8. A control cannot say which threats it mitigates; the link only exists as `threat.mitigations`.
 9. Threats have no severity. Proposed: an optional `threat.severity` (critical, important,
    moderate, low), as in the OWASP Threat Severity Chart (decision 21).
+10. Weakness taxonomies have no predefined OWASP Top 10 lists (Web, API, LLM, Agentic, MCP);
+    the profile uses custom taxonomies (decision 25).

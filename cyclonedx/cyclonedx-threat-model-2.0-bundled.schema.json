@@ -22079,15 +22079,119 @@
             "weaknesses": {
               "items": {
                 "properties": {
-                  "identifiers": {
+                  "categories": {
                     "items": {
-                      "properties": {
-                        "scheme": {}
-                      }
+                      "allOf": [
+                        {
+                          "if": {
+                            "required": [
+                              "taxonomy"
+                            ],
+                            "properties": {
+                              "taxonomy": {
+                                "required": [
+                                  "name"
+                                ],
+                                "properties": {
+                                  "name": {
+                                    "const": "OWASP Top 10"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "category": {
+                                "pattern": "^A(0[1-9]|10):20[0-9]{2}$"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "taxonomy"
+                            ],
+                            "properties": {
+                              "taxonomy": {
+                                "required": [
+                                  "name"
+                                ],
+                                "properties": {
+                                  "name": {
+                                    "const": "OWASP API Security Top 10"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "category": {
+                                "pattern": "^API([1-9]|10):20[0-9]{2}$"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "taxonomy"
+                            ],
+                            "properties": {
+                              "taxonomy": {
+                                "required": [
+                                  "name"
+                                ],
+                                "properties": {
+                                  "name": {
+                                    "const": "OWASP Top 10 for LLM Applications"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "category": {
+                                "pattern": "^LLM(0[1-9]|10):20[0-9]{2}$"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "taxonomy"
+                            ],
+                            "properties": {
+                              "taxonomy": {
+                                "required": [
+                                  "name"
+                                ],
+                                "properties": {
+                                  "name": {
+                                    "const": "OWASP Top 10 for Agentic Applications"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "category": {
+                                "pattern": "^ASI(0[1-9]|10):20[0-9]{2}$"
+                              }
+                            }
+                          }
+                        }
+                      ]
                     }
                   }
                 }
-              }
+              },
+              "description": "OWASP Top 10 family mappings are weakness categories with a custom taxonomy; for the listed taxonomy names the category must be the official ID, e.g. LLM01:2025."
             },
             "affects": {
               "type": "array",

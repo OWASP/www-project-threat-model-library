@@ -126,13 +126,37 @@ optional, and a document using them is CycloneDX only: the converter refuses to 
 | Controls placed on components; supporting controls | `control.appliesTo`; custom `supports` relationship |
 | STRIDE, MAESTRO | `threat.categories` |
 | MITRE ATLAS and ATT&CK | `ap-atlas-…` / `ap-attack-…` attack patterns with `techniques` |
-| OWASP LLM Top 10, IBM AI Risk Atlas, DASF | `documentation` external references on the threat |
+| OWASP Top 10 family (Web, API, LLM, Agentic) | weakness categories with a custom taxonomy: see below |
+| IBM AI Risk Atlas, DASF | `documentation` external references on the threat |
 | NIST SP 800-53, CSA AICM | `definitions.standards`, linked by `control.satisfies` |
 | Who, harm, NIST SP 800-30 | `threatScenario.actor`, `threatScenario.event`; harm as a damage scenario in `risks.damageScenarios`, linked from `threatScenario.damageScenarios` (optional); justifications as `annotations` |
 | AI-specific flag, technology layer | threat properties `ai-specific`, `threat-layer` |
 | Threat severity (OWASP Threat Severity Chart) | threat property `severity`: `critical`, `important`, `moderate`, `low` (at most one) |
 | Attack paths, review notes | `threats.attackPaths`, `annotations` |
 | Risk treatment | `risks.risks[].responses[]`: see below |
+
+### OWASP Top 10 mappings
+
+Record a Top 10 entry as a weakness on the threat, classified in a custom taxonomy, alongside the
+threat's CWEs:
+
+```json
+{ "name": "Prompt Injection",
+  "categories": [{ "taxonomy": { "name": "OWASP Top 10 for LLM Applications",
+                                 "url": "https://genai.owasp.org/llm-top-10/" },
+                   "category": "LLM01:2025" }] }
+```
+
+For these taxonomy names the schema checks that the category is the official ID, edition included:
+
+| LF AI catalogue key | `taxonomy.name` | ID format |
+|---|---|---|
+| `owasp-top10-web` | OWASP Top 10 | `A01:2025` |
+| `owasp-api-top10` | OWASP API Security Top 10 | `API1:2023` |
+| `owasp-llm-top10` | OWASP Top 10 for LLM Applications | `LLM01:2025` |
+| `owasp-agentic-top10` | OWASP Top 10 for Agentic Applications | `ASI01:2026` |
+
+The OWASP MCP Top 10 is added once its licence is settled.
 
 ### Risk treatment
 

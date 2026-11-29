@@ -1872,13 +1872,18 @@
               }
             ],
             "name": "Improper Control of Generation of Code ('Code Injection')"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -1929,13 +1934,18 @@
               }
             ],
             "name": "Inclusion of Functionality from Untrusted Control Sphere"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -1985,13 +1995,18 @@
               }
             ],
             "name": "Improper Control of Generation of Code ('Code Injection')"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2042,13 +2057,18 @@
               }
             ],
             "name": "Exposure of Sensitive Information to an Unauthorized Actor"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-            "comment": "OWASP LLM02:2025 Sensitive Information Disclosure"
+            "name": "Sensitive Information Disclosure",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM02:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2097,13 +2117,18 @@
               }
             ],
             "name": "Inclusion of Functionality from Untrusted Control Sphere"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
-            "comment": "OWASP LLM03:2025 Supply Chain"
+            "name": "Supply Chain",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM03:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2156,13 +2181,18 @@
               }
             ],
             "name": "Download of Code Without Integrity Check"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
-            "comment": "OWASP LLM03:2025 Supply Chain"
+            "name": "Supply Chain",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM03:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2244,18 +2274,30 @@
               }
             ],
             "name": "Inadequate Detection or Handling of Adversarial Input Perturbations in Automated Recognition Mechanism"
-          }
-        ],
-        "externalReferences": [
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
-            "comment": "OWASP LLM03:2025 Supply Chain"
           },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
-            "comment": "OWASP LLM04:2025 Data and Model Poisoning"
+            "name": "Supply Chain",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM03:2025"
+              }
+            ]
+          },
+          {
+            "name": "Data and Model Poisoning",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM04:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2370,13 +2412,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
-            "comment": "OWASP LLM04:2025 Data and Model Poisoning"
+            "name": "Data and Model Poisoning",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM04:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2414,18 +2461,30 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
           },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
-            "comment": "OWASP LLM04:2025 Data and Model Poisoning"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
+          },
+          {
+            "name": "Data and Model Poisoning",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM04:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2458,13 +2517,18 @@
               }
             ],
             "name": "Use of a Broken or Risky Cryptographic Algorithm"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
-            "comment": "OWASP LLM04:2025 Data and Model Poisoning"
+            "name": "Data and Model Poisoning",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM04:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2500,13 +2564,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
-            "comment": "OWASP LLM09:2025 Misinformation"
+            "name": "Misinformation",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM09:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2541,13 +2610,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2592,13 +2666,18 @@
               }
             ],
             "name": "Channel Accessible by Non-Endpoint"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2636,13 +2715,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2678,13 +2762,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2720,13 +2809,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-            "comment": "OWASP LLM02:2025 Sensitive Information Disclosure"
+            "name": "Sensitive Information Disclosure",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM02:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2753,13 +2847,6 @@
         "attackPatterns": [
           "ap-atlas-aml-t0010"
         ],
-        "externalReferences": [
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
-            "comment": "OWASP LLM04:2025 Data and Model Poisoning"
-          }
-        ],
         "affects": [
           "asset-code-assistant-model-remote"
         ],
@@ -2767,6 +2854,20 @@
           {
             "name": "org.owasp.threat-model-library.ai-specific",
             "value": "partly"
+          }
+        ],
+        "weaknesses": [
+          {
+            "name": "Data and Model Poisoning",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM04:2025"
+              }
+            ]
           }
         ]
       },
@@ -2842,13 +2943,18 @@
               }
             ],
             "name": "(Origin Validation Error) - correct: https://cwe.mitre.org/data/definitions/346.html"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-            "comment": "OWASP LLM06:2025 Excessive Agency"
+            "name": "Excessive Agency",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM06:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2912,13 +3018,18 @@
               }
             ],
             "name": "Exposure of Sensitive Information to an Unauthorized Actor"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-            "comment": "OWASP LLM02:2025 Sensitive Information Disclosure"
+            "name": "Sensitive Information Disclosure",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM02:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2954,13 +3065,18 @@
               }
             ],
             "name": "Exposure of Sensitive Information to an Unauthorized Actor"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-            "comment": "OWASP LLM02:2025 Sensitive Information Disclosure"
+            "name": "Sensitive Information Disclosure",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM02:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -2993,13 +3109,18 @@
               }
             ],
             "name": "Exposure of Private Personal Information to an Unauthorized Actor"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-            "comment": "OWASP LLM02:2025 Sensitive Information Disclosure"
+            "name": "Sensitive Information Disclosure",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM02:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3103,13 +3224,18 @@
               }
             ],
             "name": "Use of Prohibited Code"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3146,13 +3272,18 @@
               }
             ],
             "name": "Use of Prohibited Code"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3189,13 +3320,18 @@
               }
             ],
             "name": "Incorrect Behavior Order"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3223,13 +3359,6 @@
             "category": "elevation-of-privilege"
           }
         ],
-        "externalReferences": [
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
-            "comment": "OWASP LLM09:2025 Misinformation"
-          }
-        ],
         "affects": [
           "asset-data-local-codebase"
         ],
@@ -3237,6 +3366,20 @@
           {
             "name": "org.owasp.threat-model-library.ai-specific",
             "value": "yes"
+          }
+        ],
+        "weaknesses": [
+          {
+            "name": "Misinformation",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM09:2025"
+              }
+            ]
           }
         ]
       },
@@ -3335,13 +3478,18 @@
               }
             ],
             "name": "Uncontrolled Resource Consumption"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
-            "comment": "OWASP LLM10:2025 Unbounded Consumption"
+            "name": "Unbounded Consumption",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM10:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3396,13 +3544,18 @@
               }
             ],
             "name": "Excessive Iteration"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
-            "comment": "OWASP LLM10:2025 Unbounded Consumption"
+            "name": "Unbounded Consumption",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM10:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3468,18 +3621,6 @@
           "ap-capec-233",
           "ap-atlas-aml-t0051-001"
         ],
-        "externalReferences": [
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
-          },
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
-          }
-        ],
         "affects": [
           "zone-internal"
         ],
@@ -3487,6 +3628,32 @@
           {
             "name": "org.owasp.threat-model-library.ai-specific",
             "value": "no"
+          }
+        ],
+        "weaknesses": [
+          {
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
+          },
+          {
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ]
       },
@@ -3506,18 +3673,6 @@
           "ap-capec-233",
           "ap-atlas-aml-t0051-001"
         ],
-        "externalReferences": [
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
-          },
-          {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
-          }
-        ],
         "affects": [
           "asset-local-ide",
           "asset-code-asst-plugin"
@@ -3526,6 +3681,32 @@
           {
             "name": "org.owasp.threat-model-library.ai-specific",
             "value": "no"
+          }
+        ],
+        "weaknesses": [
+          {
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
+          },
+          {
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ]
       },
@@ -3552,13 +3733,18 @@
               }
             ],
             "name": "Improper Authentication"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3590,13 +3776,18 @@
               }
             ],
             "name": "Improper Access Control"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-            "comment": "OWASP LLM06:2025 Excessive Agency"
+            "name": "Excessive Agency",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM06:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3632,13 +3823,18 @@
               }
             ],
             "name": "Improper Privilege Management"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-            "comment": "OWASP LLM06:2025 Excessive Agency"
+            "name": "Excessive Agency",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM06:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3671,13 +3867,18 @@
               }
             ],
             "name": "Improper Access Control"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-            "comment": "OWASP LLM06:2025 Excessive Agency"
+            "name": "Excessive Agency",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM06:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3780,13 +3981,18 @@
               }
             ],
             "name": "Improper Authentication"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3857,13 +4063,18 @@
               }
             ],
             "name": "Improper Authentication"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-            "comment": "OWASP LLM05:2025 Improper Output Handling"
+            "name": "Improper Output Handling",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM05:2025"
+              }
+            ]
           }
         ],
         "affects": [
@@ -3899,13 +4110,18 @@
               }
             ],
             "name": "Improper Input Validation"
-          }
-        ],
-        "externalReferences": [
+          },
           {
-            "type": "documentation",
-            "url": "https://genai.owasp.org/llmrisk/llm012025-prompt-injection/",
-            "comment": "OWASP LLM01:2025 Prompt Injection"
+            "name": "Prompt Injection",
+            "categories": [
+              {
+                "taxonomy": {
+                  "name": "OWASP Top 10 for LLM Applications",
+                  "url": "https://genai.owasp.org/llm-top-10/"
+                },
+                "category": "LLM01:2025"
+              }
+            ]
           }
         ],
         "affects": [
