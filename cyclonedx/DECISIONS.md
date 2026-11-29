@@ -402,6 +402,13 @@ Control status, risk likelihood, impact and score levels now accept the full ups
 values the library format has no equivalent for stop the conversion back. Control status stays
 required. Library models are unaffected and still round-trip unchanged.
 
+### 23. Document upstream primitives for other methods (2026-11-29)
+
+Following Steve Springett's review on PR #57, the README maps business objectives, requirements,
+behaviours, damage scenarios, risk appetites and assessments to the methods that use them (PASTA,
+MAESTRO, OCTAVE Allegro, Trike, ISO/SAE 21434 TARA), so the profile is not limited to STRIDE-style
+analysis. Upstream already allows all of them; documentation only, nothing becomes required.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.

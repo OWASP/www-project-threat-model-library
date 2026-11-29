@@ -147,6 +147,19 @@ Likelihood belongs to the risk, paired with impact for a given business context
 does not document `threatScenario.likelihood` (see decision 20). For a per-threat rating, use
 the `severity` property (decision 21).
 
+### Methods beyond STRIDE
+
+Upstream CycloneDX has primitives that other threat modelling methods depend on. All are optional
+and need no profile change; record them here so tools converge.
+
+| Primitive | CycloneDX home | Used by |
+|---|---|---|
+| Business objectives | `definitions.businessObjectives`; `threat.relatedBusinessObjectives`, `risk.relatedBusinessObjectives` | PASTA (starts from objectives, measures impact against them), OCTAVE Allegro, Trike |
+| Requirements and standards | `definitions.requirements`, `definitions.standards`; `blueprint.requirements`, `control.satisfies`, `risk.relatedRequirements` | MAESTRO security and compliance layer; NIST SP 800-53, CSA AICM |
+| Behaviours | `blueprint.behaviors`; `threat.behaviors` | MAESTRO agent layers |
+| Damage scenarios | `risks.damageScenarios`; `threatScenario.damageScenarios`, `risk.relatedDamageScenarios` | ISO/SAE 21434 TARA |
+| Risk appetite, assessments | `risks.riskAppetites`, `risks.assessments` | OCTAVE Allegro, Trike (acceptable risk); review sessions |
+
 ### Versions of a threat model
 
 To record a threat model that is revisited over time (per release, per review):
