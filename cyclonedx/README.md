@@ -110,7 +110,7 @@ optional, and a document using them is CycloneDX only: the converter refuses to 
 |---|---|
 | Use cases and sub use cases | `definitions.useCases`, referenced from `blueprint.useCases` |
 | Control, process and other flow types | `flows[].type`, with `sequence`, `synchronous`, `protocols` |
-| Agents, models, MCP servers, data assets | asset `type`, or `componentRef` to a BOM component (zone always required) |
+| Agents, models, MCP servers, data assets | asset `type`, or `componentRef` to a component in `definitions.components` (zone always required) |
 | Structural relationships | `relationships` (`aggregates`, `composes`, `contains`, …) |
 | Controls placed on components; supporting controls | `control.appliesTo`; custom `supports` relationship |
 | STRIDE, MAESTRO | `threat.categories` |
@@ -120,3 +120,35 @@ optional, and a document using them is CycloneDX only: the converter refuses to 
 | Who, harm, NIST SP 800-30 | `threatScenario.actor`, `threatScenario.event`; harm as a damage scenario in `risks.damageScenarios`, linked from `threatScenario.damageScenarios` (optional); justifications as `annotations` |
 | AI-specific flag, technology layer | threat properties `ai-specific`, `threat-layer` |
 | Attack paths, review notes | `threats.attackPaths`, `annotations` |
+| Risk treatment | `risks.risks[].responses[]`: see below |
+
+### Risk treatment
+
+Record what was decided about a risk on the risk's responses, not on the threat. All optional.
+
+| What | CycloneDX field |
+|---|---|
+| Treatment (mitigate, accept, transfer, avoid) | `responses[].strategy`: `reduce`, `accept`, `share`, `avoid` |
+| Controls chosen for the risk | `responses[].controls` (refIds of controls); a control does not need a `mitigates` link as well |
+| Priority, owner, due date of the treatment | `responses[].priority`, `.owner`, `.targetDate` |
+| Where the risk is in the process | `risks[].status`: `identified`, `assessed`, `treated`, `monitored`, `retired` (acceptance is a `strategy`, not a status) |
+| Who owns the risk | `risks[].owner` |
+
+Likelihood belongs to the risk, paired with impact for a given business context
+(`inherentRisk`, `residualRisk`, `targetRisk`). It is not a property of the threat, so the profile
+does not document `threatScenario.likelihood` (see decision 20).
+
+### Versions of a threat model
+
+To record a threat model that is revisited over time (per release, per review):
+
+- keep `serialNumber` the same for the life of the model;
+- increment the top-level `version` for each revision; each version is complete, not a diff, and
+  threats keep their `refId` across versions;
+- link the previous version with a BOM-Link:
+  `externalReferences: [{"type": "bom", "url": "urn:cdx:<serial>/<version - 1>"}]`;
+- record each revision's session (date, facilitator, scope, status) as a `risks.assessments[]`
+  entry, with tool-specific values in namespaced properties.
+
+Library models have no serial number of their own; the converter derives one from the content, so
+it changes when the content does. A tool that keeps versions supplies its own serial number.

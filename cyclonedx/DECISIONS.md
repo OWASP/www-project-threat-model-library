@@ -357,6 +357,22 @@ the rename of `bom-ref` to `refId`. The profile, converter and examples now foll
   present, still needs the full inherent rating.
 - **Build:** see decisions 1 and 2.
 
+### 20. Conventions for risk treatment and versions; no threat likelihood (2026-11-29)
+
+From Sammy's review on PR #57. Upstream CycloneDX already has the fields, so this is documentation
+only (README, "Risk treatment" and "Versions of a threat model"); nothing becomes required.
+
+- **Risk treatment:** a risk's `responses[]` carry the strategy, the controls, priority and owner.
+  Controls may be linked to risks this way without a `mitigates` link to threats. Risk `status` is
+  the upstream lifecycle; acceptance is the `accept` strategy.
+- **Versions:** stable `serialNumber`, incrementing `version`, a BOM-Link to the previous version,
+  and one `risks.assessments[]` entry per revision.
+- **No threat-level likelihood:** likelihood depends on business context (exposure, controls in
+  place, who would attack this organisation and why), so it stays on the risk, in line with
+  NIST's distinction between threat and risk. `threatScenario.likelihood` remains valid CycloneDX
+  but the profile does not document it. A per-threat rating, where needed, is a severity from the
+  OWASP Threat Modeling project's Threat Severity Chart.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
