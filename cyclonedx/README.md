@@ -158,6 +158,28 @@ For these taxonomy names the schema checks that the category is the official ID,
 
 The OWASP MCP Top 10 is added once its licence is settled.
 
+### Direct and supporting controls
+
+Whether a control is a direct mitigation or a supporting control depends on the threat: MFA is
+direct for a stolen password and supporting for insider misuse. So the tier is recorded per link:
+
+- `threat.mitigations` lists the controls that directly mitigate the threat (upstream CycloneDX);
+- a supporting control has a custom `supports` relationship to the threat:
+  `{"ref": "control-mfa", "custom": [{"type": "supports", "targets": ["threat-t2"]}]}`,
+  and is not listed in that threat's `mitigations`.
+
+A control may be direct for one threat and supporting for another. `supports` is interim until
+CycloneDX has a native way to qualify a mitigation (working group item 11).
+
+### NIST SP 800-30
+
+| NIST SP 800-30 | CycloneDX home |
+|---|---|
+| Threat source (e.g. "TS-ADV-01 Adversarial - Individual - Outsider") | the scenario's `threatProfile` or `actor`, named after the source, plus `threat.origin` (`adversarial`, `accidental`, `structural`, `environmental`) |
+| Threat event | `threatScenario.event` |
+| Adverse impact (e.g. "AI-AST-06 HARM TO ASSETS - Loss of intellectual property") | a custom impact category on the damage scenario: `impacts[].categories[{"name": "AI-AST-06 HARM TO ASSETS - Loss of intellectual property"}]` |
+| Predisposing condition | a weakness classified in the predefined `nist-sp-800-30` taxonomy |
+
 ### Risk treatment
 
 Record what was decided about a risk on the risk's responses, not on the threat. All optional.

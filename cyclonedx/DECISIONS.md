@@ -445,6 +445,22 @@ keys map one-to-one, so their skill changes one output step. The 40 OWASP LLM li
 example were converted. IBM AI Risk Atlas and DASF stay documentation links. Asked CycloneDX for
 predefined OWASP taxonomies (item 10).
 
+### 26. LF AI conventions: NIST SP 800-30, control tier, lifecycle (2026-11-29)
+
+- **NIST SP 800-30:** threat source, threat event and adverse impact go in native fields (threat
+  profile or actor plus `origin`, `threatScenario.event`, damage-scenario impact categories), not
+  `lfai:nist-800-30:*` properties. Predisposing conditions use upstream's `nist-sp-800-30` weakness
+  taxonomy.
+- **Control tier is per link:** a control can be direct for one threat and supporting for another,
+  and coverage checks need the tier per threat. `threat.mitigations` holds direct controls only;
+  supporting controls use the custom `supports` relationship (decision 18). A per-control tier
+  property (`lfai:control-tier`) was rejected because it makes coverage checks pass falsely.
+  Blueprint relationships are meant to be structural, so `supports` is interim; a mitigation role
+  was proposed to CycloneDX (item 11). The LF AI example listed supporting controls in
+  `mitigations` too; 65 such entries were removed (they remain as `supports` links).
+- **AI lifecycle (training, inference):** left out of the profile; LF AI's `lfai:lifecycle` scopes
+  their own catalogue sweep.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
@@ -462,3 +478,5 @@ predefined OWASP taxonomies (item 10).
    moderate, low), as in the OWASP Threat Severity Chart (decision 21).
 10. Weakness taxonomies have no predefined OWASP Top 10 lists (Web, API, LLM, Agentic, MCP);
     the profile uses custom taxonomies (decision 25).
+11. A threat's mitigations cannot say whether a control is direct or supporting; proposed a role
+    on `threat.mitigations` entries (decision 26).

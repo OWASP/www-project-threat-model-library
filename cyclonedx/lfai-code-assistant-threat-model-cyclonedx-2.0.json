@@ -1802,11 +1802,7 @@
           "control-nist-sr-11",
           "control-nist-si-7",
           "control-nist-sc-7",
-          "control-nist-ac-6",
-          "control-nist-si-4",
-          "control-nist-sa-11",
-          "control-nist-cm-5",
-          "control-nist-sr-12"
+          "control-nist-ac-6"
         ]
       },
       {
@@ -1839,12 +1835,7 @@
           "control-nist-sr-11",
           "control-nist-si-7",
           "control-nist-sc-7",
-          "control-nist-si-3",
-          "control-nist-sr-5",
-          "control-nist-sr-6",
-          "control-nist-ia-7",
-          "control-nist-ir-4",
-          "control-nist-au-6"
+          "control-nist-si-3"
         ]
       },
       {
@@ -1898,15 +1889,10 @@
         ],
         "mitigations": [
           "control-nist-cm-14",
-          "control-nist-sr-11",
           "control-nist-si-7",
           "control-nist-sc-7",
           "control-nist-si-4",
-          "control-nist-sa-11",
-          "control-nist-ia-7",
-          "control-nist-ir-4",
-          "control-nist-si-10",
-          "control-nist-pl-8"
+          "control-nist-si-10"
         ]
       },
       {
@@ -1961,13 +1947,8 @@
           "control-nist-sr-11",
           "control-nist-si-7",
           "control-nist-sc-7",
-          "control-nist-si-4",
-          "control-nist-sr-5",
-          "control-nist-ir-4",
           "control-nist-si-10",
-          "control-nist-cm-7",
-          "control-nist-cm-8",
-          "control-nist-ra-5"
+          "control-nist-cm-7"
         ]
       },
       {
@@ -2023,15 +2004,9 @@
           "control-nist-sc-7",
           "control-nist-ac-6",
           "control-nist-si-4",
-          "control-nist-ir-4",
           "control-nist-si-10",
-          "control-nist-cm-7",
           "control-nist-sc-39",
-          "control-nist-au-12",
-          "control-nist-ir-5",
-          "control-nist-ca-7",
-          "control-nist-sc-28",
-          "control-nist-si-11"
+          "control-nist-au-12"
         ]
       },
       {
@@ -2081,10 +2056,6 @@
           }
         ],
         "mitigations": [
-          "control-nist-si-4",
-          "control-nist-ir-4",
-          "control-nist-au-6",
-          "control-nist-pl-8",
           "control-nist-sc-28",
           "control-nist-ac-3",
           "control-nist-ac-4",
@@ -2144,17 +2115,9 @@
           "control-nist-cm-14",
           "control-nist-sr-11",
           "control-nist-si-7",
-          "control-nist-sc-7",
-          "control-nist-ac-6",
-          "control-nist-si-4",
-          "control-nist-ir-4",
-          "control-nist-au-6",
-          "control-nist-sc-39",
-          "control-nist-au-12",
           "control-nist-sc-28",
           "control-nist-sr-4",
-          "control-nist-sa-12",
-          "control-nist-cp-9"
+          "control-nist-sa-12"
         ]
       },
       {
@@ -2208,16 +2171,8 @@
           "control-nist-cm-14",
           "control-nist-sr-11",
           "control-nist-si-7",
-          "control-nist-sc-7",
-          "control-nist-ac-6",
           "control-nist-si-4",
-          "control-nist-ir-4",
-          "control-nist-au-6",
-          "control-nist-si-10",
-          "control-nist-ca-7",
-          "control-nist-sc-8",
-          "control-nist-sc-3",
-          "control-nist-cp-2"
+          "control-nist-si-10"
         ]
       },
       {
@@ -2315,13 +2270,7 @@
           "control-nist-sc-7",
           "control-nist-si-4",
           "control-nist-sa-11",
-          "control-nist-sr-5",
-          "control-nist-ir-4",
-          "control-nist-au-6",
-          "control-nist-ra-5",
-          "control-nist-ir-5",
-          "control-nist-cp-2",
-          "control-nist-cm-3"
+          "control-nist-sr-5"
         ]
       },
       {
@@ -2376,15 +2325,9 @@
           "control-nist-sr-11",
           "control-nist-si-7",
           "control-nist-ac-6",
-          "control-nist-si-4",
           "control-nist-sa-11",
           "control-nist-sr-5",
-          "control-nist-ir-4",
-          "control-nist-au-6",
-          "control-nist-cp-2",
-          "control-nist-cm-3",
-          "control-nist-sa-10",
-          "control-nist-au-2"
+          "control-nist-sa-10"
         ]
       },
       {
@@ -2967,13 +2910,10 @@
           }
         ],
         "mitigations": [
-          "control-nist-sr-11",
           "control-nist-si-7",
           "control-nist-ac-6",
-          "control-nist-si-4",
           "control-nist-cm-5",
           "control-nist-si-3",
-          "control-nist-au-6",
           "control-nist-si-10",
           "control-nist-sc-39",
           "control-nist-au-12",
@@ -2986,13 +2926,8 @@
           "control-nist-au-10",
           "control-nist-sc-18",
           "control-nist-sc-44",
-          "control-nist-ac-2",
-          "control-nist-ac-5",
-          "control-nist-cm-6",
-          "control-nist-sr-3",
           "control-nist-sc-38",
-          "control-nist-ia-9",
-          "control-nist-ac-24"
+          "control-nist-ia-9"
         ]
       },
       {
