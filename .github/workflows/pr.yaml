@@ -12,16 +12,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout all files
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check index
-        uses: dsanders11/json-schema-validate-action@v2.2.0
+        uses: dsanders11/json-schema-validate-action@84d2b7a85aed7c0c3323b764e6f10bfa59d5c17b # v2.2.0
         with:
           schema: ./index.schema.json
           files: ./index.json
 
       - name: Check threat models
-        uses: dsanders11/json-schema-validate-action@v2.2.0
+        uses: dsanders11/json-schema-validate-action@84d2b7a85aed7c0c3323b764e6f10bfa59d5c17b # v2.2.0
         with:
           schema: ./threat-model.schema.json
           files: |
