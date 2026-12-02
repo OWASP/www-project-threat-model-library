@@ -32,7 +32,7 @@ Welcome to the first, open-sourced, structured, peer-reviewed threat modeling da
 2. **What is the CycloneDX TM-BOM?**
 
    CycloneDX TM-BOM (Threat Model Bill of Materials) is an industry-standard specification that provides a way to describe threat models. The official release is pending! 
-   Once TM-BOM is released, there will be another version released of the Threat Model Library Schema to ensure semantic compatibility.
+   The library is moving to a CycloneDX 2.0 TM-BOM profile (see [`cyclonedx/README.md`](cyclonedx/README.md)), built on the CycloneDX `2.0-dev` branch until 2.0 is released. The current JSON format, `threat-model.schema.json`, becomes the legacy library format: it is supported until the existing models are migrated, then deprecated. Every legacy model converts to the profile without data loss (`scripts/cyclonedx_convert.py`).
 
 3. **What tools can I use for threat modeling?**
 
