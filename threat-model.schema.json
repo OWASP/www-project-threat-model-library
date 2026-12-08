@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/OWASP/www-project-threat-model-library/blob/v1.0.2/threat-model.schema.json",
+    "$id": "https://github.com/OWASP/www-project-threat-model-library/blob/v1.1.0/threat-model.schema.json",
     "$comment": "When updating the schema `$id`, also update the value of the constant `$schema` property below. See <https://owasp.org/www-project-threat-model-library/#div-specification>.",
     "title": "OWASP Threat Model Library Schema",
 
@@ -35,7 +35,7 @@
 
         "date-or-datetime": {
             "title": "Date (YYYY-MM-DD) or datetime (YYYY-MM-DDThh:mm:ss)",
-            "oneOf": [
+            "anyOf": [
                 {
                     "type": "string",
                     "format": "date"
@@ -81,6 +81,18 @@
         },
         "tier": {
             "enum": ["mission_critical", "business_critical", "important", "non_critical"]
+        },
+        "stride-category": {
+            "enum": ["spoofing", "tampering", "repudiation", "information_disclosure", "denial_of_service", "elevation_of_privilege"]
+        },
+        "compliance-scheme": {
+            "enum": ["soc2", "iso-27001", "pci-dss", "asvs"]
+        },
+        "task-status": {
+            "enum": ["backlog", "to_do", "in_progress", "done", "other"]
+        },
+        "policy-status": {
+            "enum": ["draft", "suggested", "active", "retired"]
         },
 
         "access-level": {
@@ -137,6 +149,21 @@
                 }
             }
         },
+        "compliance-mapping": {
+            "type": "object",
+            "required": ["scheme", "code"],
+            "additionalProperties": false,
+            "properties": {
+                "scheme": {
+                    "title": "Compliance scheme",
+                    "$ref": "#/$defs/compliance-scheme"
+                },
+                "code": {
+                    "title": "Code of the requirement in the compliance scheme, e.g. CC6.1",
+                    "type": "string"
+                }
+            }
+        },
 
         "attacker-skill-and-knowledge": {
             "enum": ["script_kid", "insider", "engineer", "expert_engineer", "oc_sponsored", "state_sponsored"]
@@ -149,8 +176,7 @@
                 "description",
                 "business_criticality",
                 "data_sensitivity",
-                "exposure",
-                "tier"
+                "exposure"
             ],
             "additionalProperties": false,
             "properties": {
@@ -179,6 +205,16 @@
                 "tier": {
                     "title": "Tier of the application or service",
                     "$ref": "#/$defs/tier"
+                },
+                "risk_owner_email": {
+                    "title": "Email address of the person who owns the risks of the application or service",
+                    "type": "string",
+                    "format": "email"
+                },
+                "technical_owner_email": {
+                    "title": "Email address of the person who owns the application or service technically",
+                    "type": "string",
+                    "format": "email"
                 }
             }
         },
@@ -213,6 +249,72 @@
                 },
                 "source": {
                     "title": "Source code of the diagram",
+                    "type": "string"
+                }
+            }
+        },
+
+        "document": {
+            "type": "object",
+            "required": ["title"],
+            "additionalProperties": false,
+            "properties": {
+                "title": {
+                    "title": "Title of the document",
+                    "type": "string"
+                },
+                "topics": {
+                    "title": "Topics covered by the document",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/symbolic-name"
+                    }
+                },
+                "mime_type": {
+                    "title": "MIME type of the document",
+                    "type": "string"
+                },
+                "url": {
+                    "title": "URL where the document can be retrieved",
+                    "type": "string",
+                    "format": "uri"
+                }
+            }
+        },
+
+        "repository": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+                "url": {
+                    "title": "URL of the code repository",
+                    "type": "string",
+                    "format": "uri"
+                },
+                "description": {
+                    "title": "Description of the code repository",
+                    "type": "string"
+                }
+            }
+        },
+
+        "repo-section": {
+            "type": "object",
+            "required": ["repository", "path"],
+            "additionalProperties": false,
+            "properties": {
+                "repository": {
+                    "title": "URL of the code repository that contains the section",
+                    "type": "string",
+                    "format": "uri"
+                },
+                "path": {
+                    "title": "Path of the section in the code repository",
+                    "type": "string"
+                },
+                "description": {
+                    "title": "Description of the section",
                     "type": "string"
                 }
             }
@@ -603,7 +705,6 @@
                 "symbolic_name",
                 "title",
                 "description",
-                "threat_persona",
                 "event",
                 "sources"
             ],
@@ -622,7 +723,22 @@
                     "type": "string"
                 },
                 "components_affected": {
-                    "title": "Components affected by the threat",
+                    "title": "Components affected by the threat (deprecated: use target_components)",
+                    "deprecated": true,
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/symbolic-name"
+                    }
+                },
+                "target_components": {
+                    "title": "Components that the threat targets",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/symbolic-name"
+                    }
+                },
+                "target_data_stores": {
+                    "title": "Data stores that the threat targets",
                     "type": "array",
                     "items": {
                         "$ref": "#/$defs/symbolic-name"
@@ -656,6 +772,18 @@
                         "title": "Weakness factoring into the threat per CWE taxonomy",
                         "$ref": "#/$defs/cwe-ref"
                     }
+                },
+                "stride_categories": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "title": "STRIDE category of the threat",
+                        "$ref": "#/$defs/stride-category"
+                    }
+                },
+                "ref": {
+                    "title": "Stable reference to the threat that reports show, e.g. T-01",
+                    "type": "string"
                 }
             }
         },
@@ -700,6 +828,34 @@
                 },
                 "priority": {
                     "$ref": "#/$defs/priority"
+                },
+                "compliance_mappings": {
+                    "type": "array",
+                    "items": {
+                        "title": "Compliance requirement that the control satisfies",
+                        "$ref": "#/$defs/compliance-mapping"
+                    }
+                },
+                "enforce_on_components": {
+                    "type": "array",
+                    "items": {
+                        "title": "Symbolic name of a component where the control is enforced",
+                        "$ref": "#/$defs/symbolic-name"
+                    }
+                },
+                "enforce_on_data_stores": {
+                    "type": "array",
+                    "items": {
+                        "title": "Symbolic name of a data store where the control is enforced",
+                        "$ref": "#/$defs/symbolic-name"
+                    }
+                },
+                "enforce_on_data_flows": {
+                    "type": "array",
+                    "items": {
+                        "title": "Symbolic name of a data flow where the control is enforced",
+                        "$ref": "#/$defs/symbolic-name"
+                    }
                 }
             }
         },
@@ -763,8 +919,141 @@
             }
         },
 
+        "task": {
+            "type": "object",
+            "required": ["symbolic_name", "title", "description", "priority", "status"],
+            "additionalProperties": false,
+            "properties": {
+                "symbolic_name": {
+                    "title": "Symbolic name of the task",
+                    "$ref": "#/$defs/symbolic-name"
+                },
+                "title": {
+                    "title": "Title of the task",
+                    "type": "string"
+                },
+                "description": {
+                    "title": "Description of the task",
+                    "type": "string"
+                },
+                "priority": {
+                    "$ref": "#/$defs/priority"
+                },
+                "status": {
+                    "$ref": "#/$defs/task-status"
+                },
+                "url": {
+                    "title": "URL of the task in the issue tracker",
+                    "type": "string",
+                    "format": "uri"
+                },
+                "labels": {
+                    "type": "array",
+                    "items": {
+                        "title": "Label of the task",
+                        "type": "string"
+                    }
+                },
+                "assignee_email": {
+                    "title": "Email address of the person assigned to the task",
+                    "type": "string",
+                    "format": "email"
+                },
+                "motivated_by_control": {
+                    "title": "Symbolic name of the control that the task implements",
+                    "$ref": "#/$defs/symbolic-name"
+                }
+            }
+        },
+
+        "policy": {
+            "type": "object",
+            "required": ["symbolic_name", "title", "description", "status"],
+            "additionalProperties": false,
+            "properties": {
+                "symbolic_name": {
+                    "title": "Symbolic name of the policy",
+                    "$ref": "#/$defs/symbolic-name"
+                },
+                "title": {
+                    "title": "Title of the policy",
+                    "type": "string"
+                },
+                "description": {
+                    "title": "Description of the policy",
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/$defs/policy-status"
+                },
+                "blocking": {
+                    "title": "Whether a violation of the policy blocks a change",
+                    "type": "boolean"
+                },
+                "controls": {
+                    "type": "array",
+                    "items": {
+                        "title": "Symbolic name of a control that the policy enforces",
+                        "$ref": "#/$defs/symbolic-name"
+                    }
+                }
+            }
+        },
+
+        "pen-test": {
+            "type": "object",
+            "required": ["symbolic_name", "title", "description", "priority"],
+            "additionalProperties": false,
+            "properties": {
+                "symbolic_name": {
+                    "title": "Symbolic name of the penetration test",
+                    "$ref": "#/$defs/symbolic-name"
+                },
+                "title": {
+                    "title": "Title of the penetration test",
+                    "type": "string"
+                },
+                "description": {
+                    "title": "Description of the penetration test",
+                    "type": "string"
+                },
+                "priority": {
+                    "$ref": "#/$defs/priority"
+                },
+                "url": {
+                    "title": "URL of the penetration test in the issue tracker",
+                    "type": "string",
+                    "format": "uri"
+                },
+                "labels": {
+                    "type": "array",
+                    "items": {
+                        "title": "Label of the penetration test",
+                        "type": "string"
+                    }
+                },
+                "assignee_email": {
+                    "title": "Email address of the person assigned to the penetration test",
+                    "type": "string",
+                    "format": "email"
+                },
+                "access_level_required": {
+                    "type": "array",
+                    "items": {
+                        "title": "Access level that the penetration test requires",
+                        "$ref": "#/$defs/access-level"
+                    }
+                },
+                "target_component": {
+                    "title": "Symbolic name of the component that the penetration test targets",
+                    "$ref": "#/$defs/symbolic-name"
+                }
+            }
+        },
+
         "mitigation-plan": {
             "title": "Mitigation plan for a particular risk",
+            "deprecated": true,
             "description": "Mitigation plan consisting of a set of implementation tasks to mitigate a particular risk. Currently the only type of implementation task supported is security controls.",
             "type": "object",
             "required": [
@@ -846,6 +1135,10 @@
             "title": "The time the threat model or security review was last reviewed",
             "$ref": "#/$defs/date-or-datetime"
         },
+        "next_review_by": {
+            "title": "The time by which the threat model or security review is due for its next review",
+            "$ref": "#/$defs/date-or-datetime"
+        },
         "repo_link": {
             "title": "Link to the main repository associated with the application or service",
             "type": "string",
@@ -857,6 +1150,30 @@
             "items": {
                 "title": "Diagram of the application or service",
                 "$ref": "#/$defs/diagram"
+            }
+        },
+
+        "documents": {
+            "type": "array",
+            "items": {
+                "title": "Document that describes the application or service",
+                "$ref": "#/$defs/document"
+            }
+        },
+
+        "repositories": {
+            "type": "array",
+            "items": {
+                "title": "Code repository of the application or service",
+                "$ref": "#/$defs/repository"
+            }
+        },
+
+        "repo_sections": {
+            "type": "array",
+            "items": {
+                "title": "Section of a code repository of the application or service",
+                "$ref": "#/$defs/repo-section"
             }
         },
 
@@ -953,6 +1270,30 @@
             "items": {
                 "title": "Risk identified in the application or service",
                 "$ref": "#/$defs/risk"
+            }
+        },
+
+        "tasks": {
+            "type": "array",
+            "items": {
+                "title": "Task to implement a control",
+                "$ref": "#/$defs/task"
+            }
+        },
+
+        "policies": {
+            "type": "array",
+            "items": {
+                "title": "Policy that enforces controls",
+                "$ref": "#/$defs/policy"
+            }
+        },
+
+        "pen_tests": {
+            "type": "array",
+            "items": {
+                "title": "Penetration test of the application or service",
+                "$ref": "#/$defs/pen-test"
             }
         },
 
