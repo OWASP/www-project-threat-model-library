@@ -35,11 +35,15 @@ The profile is upstream CycloneDX 2.0 plus what every good threat model needs, a
 - threats, each with a threat scenario that has an `event` (how it happens) and names its threat
   source, a `threatProfile` or an `actor`. The source need not be malicious: a careless insider, a
   supplier or a cloud provider are sources too;
+- threats that name at least one modelled element they can affect (`affects`): see
+  [Where a threat sits](#where-a-threat-sits);
 - controls, each with a status.
 
 Everything else is optional and follows upstream CycloneDX as is: refIds, scope, data stores and
 data sets, flow encryption, weakness references, zone types, risks and damage scenarios. JSON
 Schema can't check that a reference resolves or that each threat has exactly one scenario.
+`scripts/validate_cyclonedx.py` also checks that each scenario's `affects` stays within its
+threats' `affects`.
 
 **refIds.** Any refId CycloneDX accepts is valid. We recommend the style of the CycloneDX 2.0
 examples: lowercase `<kind>-<name>`, such as `zone-internal`, `asset-local-ide`, `threat-t01`.
@@ -102,7 +106,7 @@ on the closest owning object. "Property" in the table below means that fallback.
 | `threats[].sources` | `origin` (NIST SP 800-30: `adversarial`, `accidental`, `structural`, `environmental`); more or fewer than one source → property `sources` |
 | `threats[].attack_mechanisms` | `threats.attackPatterns[]` (`capecId`, `name`), referenced by refId |
 | `threats[].weaknesses` | `weaknesses[]`: `cwe_id` → `identifiers[{"scheme": "cwe", "value": "CWE-<id>"}]`, `cwe_title` → `name` |
-| `threats[].components_affected` | `affects` |
+| `threats[].components_affected` | `affects`: `asset-<name>` for a component, `store-<name>` for a data store |
 | `controls[]` | `controls[]`; `trust_boundary` → `appliesTo`; `priority` → property; `threats` → a blueprint relationship `{"ref": "control-…", "custom": [{"type": "mitigates", "targets": ["threat-…"]}]}` in native order, mirrored as each threat's `mitigations` |
 | `controls[].status` | `active`→`implemented`, `suggested`→`recommended`, `under_review`→`proposed`, `scheduled`→`planned`, `retired`→`decommissioned`, `wont_do`→`rejected`, `approved`→`approved`, `assumed`→custom `assumed` |
 | `risks[]` | `risks.risks[]`; `description` → `statement`; `threats` → `relatedThreats`; likelihood, impact, `impact_description`, score and level → `inherentRisk` (one entry in `impacts`) with methodology `qualitative-matrix` |
@@ -135,6 +139,21 @@ optional, and a document using them is CycloneDX only: the converter refuses to 
 | Threat severity (OWASP Threat Severity Chart) | threat property `severity`: `critical`, `important`, `moderate`, `low` (at most one) |
 | Attack paths, review notes | `threats.attackPaths`, `annotations` |
 | Risk treatment | `risks.risks[].responses[]`: see below |
+
+### Where a threat sits
+
+A threat must name what it can affect. The other targets are optional (decision 29).
+
+| What | CycloneDX field | Required |
+|---|---|---|
+| What the threat can affect, in any scenario | `threat.affects`: any modelled element; a threat to the whole system names its zones | Yes, at least one |
+| What one scenario affects, when scenarios differ | `threatScenario.affects`, within its threats' `affects` | No |
+| Where an attacker step lands | `attackPath.steps[].destination`, one per step | No |
+| Who or what is harmed, parties included | `damageScenario.affects` | No |
+| What a risk concerns | `risk.affects` | No |
+
+There's one list, not one per kind of element, because the refId prefix (`asset-`, `store-`,
+`flow-`, `zone-`) says what each entry is.
 
 ### OWASP Top 10 mappings
 

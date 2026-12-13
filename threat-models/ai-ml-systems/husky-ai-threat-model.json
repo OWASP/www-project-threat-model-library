@@ -723,6 +723,11 @@
       "symbolic_name": "buffer-overflow-image-processing",
       "title": "Buffer overflow in image processing causing remote code execution or DoS",
       "description": "An attacker crafts an image to cause buffer overflow in image processing, leading to potential remote code execution, denial of service, and errors.",
+      "components_affected": [
+        "web-service",
+        "gather-images",
+        "jupyter"
+      ],
       "threat_persona": "ratimir",
       "event": "denial of service or remote code execution",
       "sources": [
@@ -745,6 +750,12 @@
       "symbolic_name": "supply-chain-attack",
       "title": "Supply chain attack on third-party libraries compromising system outputs",
       "description": "An attacker poisons the supply chain of third-party libraries, leading to network or system compromise.",
+      "components_affected": [
+        "web-service",
+        "gather-images",
+        "jupyter",
+        "deployment-service"
+      ],
       "threat_persona": "ratimir",
       "event": "supply chain attack",
       "sources": [
@@ -767,6 +778,9 @@
       "symbolic_name": "image-tampering",
       "title": "Image Tampering",
       "description": "An attacker tampers with or deletes stored images to impact training or testing results and/or cause denial of service.",
+      "components_affected": [
+        "training-images-blob"
+      ],
       "threat_persona": "michiko",
       "event": "Image tampering",
       "sources": [
@@ -793,6 +807,9 @@
       "symbolic_name": "notebook-tampering",
       "title": "Notebook tampering to insert a backdoor",
       "description": "An attacker modifies a notebook file to insert a backdoor, such as a keylogger or data stealer.",
+      "components_affected": [
+        "jupyter"
+      ],
       "threat_persona": "michiko",
       "event": "notebook tampering",
       "sources": [
@@ -819,6 +836,9 @@
       "symbolic_name": "model-tampering",
       "title": "Machine learning model tampering causing low accuracy or IP theft",
       "description": "An attacker or insider modifies or reads persisted model files to steal intellectual property or degrade prediction accuracy.",
+      "components_affected": [
+        "ml-models-blob"
+      ],
       "threat_persona": "michiko",
       "event": "machine learning model tampering",
       "sources": [
@@ -845,6 +865,10 @@
       "symbolic_name": "perturbation-attack",
       "title": "Image perturbation attack resulting in incorrect classifications",
       "description": "An attacker uses brute force with random or systematic perturbations to create images that lead to incorrect classifications.",
+      "components_affected": [
+        "api-gateway",
+        "web-service"
+      ],
       "threat_persona": "ratimir",
       "event": "perturbation attack",
       "sources": [
@@ -867,6 +891,9 @@
       "symbolic_name": "sensitive-image-exposure",
       "title": "Sensitive image exposure due to accidental access",
       "description": "An attacker or malicious insider gains access to sensitive uploaded images.",
+      "components_affected": [
+        "uploaded-images-redis"
+      ],
       "threat_persona": "michiko",
       "event": "accidental sensitive data exposure",
       "sources": [
@@ -889,6 +916,10 @@
       "symbolic_name": "ssh-compromise-developer-machine",
       "title": "SSH compromise via stolen credentials from developer machine",
       "description": "An attacker compromises a developer machine to steal SSH keys, impersonate users, or escalate privileges.",
+      "components_affected": [
+        "bastion",
+        "secret-key-storage"
+      ],
       "threat_persona": "michiko",
       "event": "bastion compromise via SSH",
       "sources": [
@@ -911,6 +942,9 @@
       "symbolic_name": "ssh-compromise-vulnerability",
       "title": "SSH compromise via open port vulnerability",
       "description": "An attacker exploits an open SSH port to escalate privileges or impersonate authorized users.",
+      "components_affected": [
+        "bastion"
+      ],
       "threat_persona": "ratimir",
       "event": "bastion compromise via SSH",
       "sources": [

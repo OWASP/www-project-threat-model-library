@@ -209,6 +209,15 @@ def kind_of(value):
     return KIND_OF_PREFIX[prefix]
 
 
+def affected_ref(tm, name):
+    """refId for a components_affected entry, which may name a component or a data store."""
+    if any(c["symbolic_name"] == name for c in tm.get("components", [])):
+        return ref("component", name)
+    if any(s["symbolic_name"] == name for s in tm.get("data_stores", [])):
+        return ref("data-store", name)
+    raise ConversionError(f"components_affected entry {name!r} is neither a component nor a data store")
+
+
 def prop(name, value):
     return {"name": NS + name, "value": value}
 
@@ -526,7 +535,7 @@ def to_cyclonedx(tm):
                     put(weakness, "name", w.get("cwe_title"))
                     threat["weaknesses"].append(weakness)
             if "components_affected" in t:
-                threat["affects"] = [ref("component", c) for c in dedupe(t["components_affected"], threat_props, "components-affected")]
+                threat["affects"] = [affected_ref(tm, c) for c in dedupe(t["components_affected"], threat_props, "components-affected")]
             if mitigations.get(t["symbolic_name"]):
                 threat["mitigations"] = mitigations[t["symbolic_name"]]
             threat["properties"] = threat_props
@@ -823,10 +832,11 @@ def _to_native(bom):
             scenario = scenarios[t["refId"]]
             threat = {"symbolic_name": unref("threat", t["refId"]), "title": t["name"], "description": t["description"]}
             if "affects" in t:
-                others = [a for a in t["affects"] if not a.startswith("asset-")]
+                others = [a for a in t["affects"] if not a.startswith(("asset-", "store-"))]
                 if others:
-                    raise ConversionError(f"threat {t['refId']!r} affects {others}; library threats can only affect components")
-                threat["components_affected"] = verbatim(t, "components-affected", [unref("component", c) for c in t["affects"]])
+                    raise ConversionError(f"threat {t['refId']!r} affects {others}; "
+                                          "library threats can only affect components and data stores")
+                threat["components_affected"] = verbatim(t, "components-affected", [unref(kind_of(c), c) for c in t["affects"]])
             threat["threat_persona"] = unref("threat-persona", scenario["threatProfile"])
             threat["event"] = scenario["event"]
             sources = prop_of(t, "sources")

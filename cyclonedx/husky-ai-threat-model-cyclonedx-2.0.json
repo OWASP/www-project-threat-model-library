@@ -2,7 +2,7 @@
   "$schema": "https://github.com/OWASP/www-project-threat-model-library/blob/main/cyclonedx/cyclonedx-threat-model-2.0-bundled.schema.json",
   "specFormat": "CycloneDX",
   "specVersion": "2.0",
-  "serialNumber": "urn:uuid:336f11e2-027c-5676-b3e2-10e5f6c19c75",
+  "serialNumber": "urn:uuid:3259b1c0-5313-5228-8d10-d1752fc1c288",
   "version": 1,
   "metadata": {
     "tools": {
@@ -1204,6 +1204,11 @@
             "name": "Buffer Copy without Checking Size of Input ('Classic Buffer Overflow')"
           }
         ],
+        "affects": [
+          "asset-web-service",
+          "asset-gather-images",
+          "asset-jupyter"
+        ],
         "mitigations": [
           "control-sandboxing-for-image-processing",
           "control-owasp-file-upload-guidelines"
@@ -1227,6 +1232,12 @@
             ],
             "name": "Use of Unmaintained Third Party Components"
           }
+        ],
+        "affects": [
+          "asset-web-service",
+          "asset-gather-images",
+          "asset-jupyter",
+          "asset-deployment-service"
         ],
         "mitigations": [
           "control-validate-tls-certificate-checks",
@@ -1260,6 +1271,9 @@
             ],
             "name": "Improper Authorization"
           }
+        ],
+        "affects": [
+          "store-training-images-blob"
         ],
         "mitigations": [
           "control-access-control-for-azure-blobs",
@@ -1297,6 +1311,9 @@
             "name": "Improper Authorization"
           }
         ],
+        "affects": [
+          "asset-jupyter"
+        ],
         "mitigations": [
           "control-store-and-check-hashes",
           "control-jupyter-notebooks-access-control",
@@ -1331,6 +1348,9 @@
             "name": "Improper Authorization"
           }
         ],
+        "affects": [
+          "store-ml-models-blob"
+        ],
         "mitigations": [
           "control-access-control-for-azure-blobs",
           "control-access-logging-for-azure-blob",
@@ -1358,6 +1378,10 @@
             "name": "Improper Input Validation"
           }
         ],
+        "affects": [
+          "asset-api-gateway",
+          "asset-web-service"
+        ],
         "mitigations": [
           "control-api-rate-limiting",
           "control-adversarial-training",
@@ -1383,6 +1407,9 @@
             ],
             "name": "Improper Input Validation"
           }
+        ],
+        "affects": [
+          "store-uploaded-images-redis"
         ],
         "mitigations": [
           "control-in-memory-image-storage",
@@ -1410,6 +1437,10 @@
             "name": "Insufficiently Protected Credentials"
           }
         ],
+        "affects": [
+          "asset-bastion",
+          "store-secret-key-storage"
+        ],
         "mitigations": [
           "control-network-acl-ssh-restrictions",
           "control-complex-ssh-passphrases",
@@ -1435,6 +1466,9 @@
             ],
             "name": "Exposure of Sensitive Information to an Unauthorized Actor"
           }
+        ],
+        "affects": [
+          "asset-bastion"
         ],
         "mitigations": [
           "control-network-acl-ssh-restrictions",

@@ -5,6 +5,9 @@ Newest status first, then decisions in the order they were made.
 
 ## Status (2026-11-29)
 
+- **Threat targets required (2026-12-13):** `threat.affects` is required (decision 29). Husky AI
+  and HashiCorp Vault had no targets on their 17 threats; targets were added for the model owners
+  to review.
 - **Moved to upstream (2026-11-29):** the profile is now built from upstream CycloneDX `2.0-dev`
   (decision 19). Both examples and all six library models validate against it, and the six still
   convert back unchanged.
@@ -491,6 +494,40 @@ migrated, then deprecated (agreed in #project-threat-model-library). The project
 specification page say so. The new format's name is still open (suggestions: "TML", "OWASP TM-BOM
 profile", "OWASP TM Schema"); until it is chosen the docs say "CycloneDX 2.0 TM-BOM profile".
 
+### 29. Threats must name what they affect; other targets are optional (2026-12-13)
+
+Prompted by PR #61, which renames the legacy `components_affected` to `target_components` and adds
+`target_data_stores`. In CycloneDX the equivalent is `threat.affects`, which takes any modelled
+element.
+
+- **Why:** a threat that can't be traced to the system model isn't actionable. The library
+  validator already warns "cannot trace this threat to a specific architecture element".
+- **Required:** `threat.affects`, with at least one entry: what the threat can affect, in any
+  scenario. A threat to the whole system names its zones.
+- **Optional:** upstream CycloneDX 2.0-dev has four other places for targets, documented in the
+  README ("Where a threat sits"): `threatScenario.affects` (what one scenario affects, when
+  scenarios differ), `attackPath.steps[].destination` (where an attacker step lands),
+  `damageScenario.affects` (who or what is harmed, parties included) and `risk.affects` (what a
+  risk concerns).
+- **One list, not two:** #61 needs separate component and data store lists because library
+  references are bare names. In CycloneDX the refId prefix (`asset-`, `store-`, `flow-`, `zone-`)
+  already says what each entry points at.
+- **Consistency check:** JSON Schema can't compare two lists, so `scripts/validate_cyclonedx.py`
+  checks that each scenario's `affects` stays within the `affects` of the threats it lists. Both
+  LF AI examples already pass.
+- **Converter fix:** the library validator accepts components or data stores in
+  `components_affected`, but the converter turned every entry into `asset-<name>`, so a data store
+  became a reference to nothing. This happened in DevArmor Jira (`secrets-manager-store`) and
+  Cryptocurrency Wallet (`store-wallet-file`). A data store now becomes `store-<name>`, and both
+  prefixes convert back.
+- **Husky AI and HashiCorp Vault:** neither had targets on any threat. Targets were chosen from
+  each threat's description and controls and added to Husky AI's 9 threats and Vault's 8, for the
+  model owners to review. The Husky AI example was regenerated. All six models still convert both
+  ways unchanged.
+
+This is the first rule since decision 24 that rejects valid CycloneDX. It is kept because
+traceability to the system model is what makes a threat model a threat model.
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
@@ -510,3 +547,6 @@ profile", "OWASP TM Schema"); until it is chosen the docs say "CycloneDX 2.0 TM-
     the profile uses custom taxonomies (decision 25).
 11. A threat's mitigations cannot say whether a control is direct or supporting; proposed a role
     on `threat.mitigations` entries (decision 26).
+12. `threat.affects` is described as "the assets that this threat can affect", but threats also
+    sit on flows, data stores, data sets and zones, which aren't assets. Proposed: describe it as
+    any modelled element, as `control.appliesTo` does (decision 29).

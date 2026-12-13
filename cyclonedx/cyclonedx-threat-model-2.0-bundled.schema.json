@@ -22195,7 +22195,8 @@
             },
             "affects": {
               "type": "array",
-              "description": "The modelled elements the threat affects: assets of any type, flows, data stores, data sets or zones.",
+              "minItems": 1,
+              "description": "Required: the modelled elements the threat can affect, at least one: assets of any type, flows, data stores, data sets or zones. A threat to the whole system names its zones. Scenario, attack path, damage scenario and risk targets are optional and go on those objects.",
               "items": {
                 "type": "string"
               }
@@ -22476,7 +22477,10 @@
               }
             }
           },
-          "description": "A threat. Its persona and triggering event live on the matching scenario."
+          "required": [
+            "affects"
+          ],
+          "description": "A threat. It names what it can affect (affects, required); its persona and triggering event live on the matching scenario."
         },
         "scenario": {
           "type": "object",
