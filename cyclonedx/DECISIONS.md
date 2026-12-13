@@ -5,6 +5,8 @@ Newest status first, then decisions in the order they were made.
 
 ## Status (2026-11-29)
 
+- **Review sessions (2026-12-13):** no longer recorded as risk assessments; each version's review
+  goes in the blueprint metadata (decision 31).
 - **Attack feasibility and C/I/A impact (2026-12-13):** documented as optional (decision 30).
 - **Threat targets required (2026-12-13):** `threat.affects` is required (decision 29). Husky AI
   and HashiCorp Vault had no targets on their 17 threats; targets were added for the model owners
@@ -559,6 +561,26 @@ only; nothing becomes required.
 - **Legacy format:** converting back to the library format still refuses these, as with any
   CycloneDX-only data (decision 24).
 
+### 31. Review sessions are not risk assessments (2026-12-13)
+
+Refines decisions 20 and 23. Decision 20 recorded each revision's session as a
+`risks.assessments[]` entry, and decision 23 listed risk appetites and assessments among the
+primitives other methods use. Both are removed from the README.
+
+- **Why:** a threat model review is not a risk assessment. `risks.assessments` sits under risks,
+  lists the risks it evaluated and cannot reference threats, and requires a `cadence`. A threat
+  model may have no risks at all; library models often have none. Recording sessions there makes
+  a threat model read as a risk assessment.
+- **Instead:** each version is a complete file, so its blueprint `metadata` records who reviewed
+  and approved it, and when: `reviewer`, `reviewDate`, `approver`, `approvalDate`. The other
+  version conventions of decision 20 are unchanged.
+- **Risk appetites and assessments** are no longer documented. They remain valid upstream
+  CycloneDX; the profile does not forbid them.
+- **No schema change.** No example or library model used either.
+
+CycloneDX has no object for a threat model review session; raised with the working group
+(item 13).
+
 ## Raised with the CycloneDX working group
 
 1. Controls have no `priority`.
@@ -581,3 +603,6 @@ only; nothing becomes required.
 12. `threat.affects` is described as "the assets that this threat can affect", but threats also
     sit on flows, data stores, data sets and zones, which aren't assets. Proposed: describe it as
     any modelled element, as `control.appliesTo` does (decision 29).
+13. There is no object for a threat model review session (date, facilitators, scope, status,
+    outcome). `risks.assessments` assumes risks are being evaluated and cannot reference threats.
+    Proposed: a `threats.assessments`, or letting an assessment reference threats (decision 31).

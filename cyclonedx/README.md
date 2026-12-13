@@ -271,7 +271,6 @@ and need no profile change; record them here so tools converge.
 | Requirements and standards | `definitions.requirements`, `definitions.standards`; `blueprint.requirements`, `control.satisfies`, `risk.relatedRequirements` | MAESTRO security and compliance layer; NIST SP 800-53, CSA AICM |
 | Behaviours | `blueprint.behaviors`; `threat.behaviors` | MAESTRO agent layers |
 | Damage scenarios | `risks.damageScenarios`; `threatScenario.damageScenarios`, `risk.relatedDamageScenarios` | ISO/SAE 21434 TARA |
-| Risk appetite, assessments | `risks.riskAppetites`, `risks.assessments` | OCTAVE Allegro, Trike (acceptable risk); review sessions |
 
 ### Versions of a threat model
 
@@ -282,8 +281,8 @@ To record a threat model that is revisited over time (per release, per review):
   threats keep their `refId` across versions;
 - link the previous version with a BOM-Link:
   `externalReferences: [{"type": "bom", "url": "urn:cdx:<serial>/<version - 1>"}]`;
-- record each revision's session (date, facilitator, scope, status) as a `risks.assessments[]`
-  entry, with tool-specific values in namespaced properties.
+- record who reviewed and approved each version, and when, in the blueprint's `metadata`:
+  `reviewer`, `reviewDate`, `approver`, `approvalDate` (decision 31).
 
 Library models have no serial number of their own; the converter derives one from the content, so
 it changes when the content does. A tool that keeps versions supplies its own serial number.
