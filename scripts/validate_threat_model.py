@@ -91,6 +91,12 @@ def level_for_score(score):
     return "critical"
 
 
+def threat_targets(t):
+    # components_affected is deprecated in favor of target_components and target_data_stores
+    targets = (t.get("target_components") or []) + (t.get("target_data_stores") or [])
+    return targets or t.get("components_affected") or []
+
+
 def main():
     if len(sys.argv) != 2:
         print("usage: validate_threat_model.py <path-to-threat-model.json>", file=sys.stderr)
@@ -176,12 +182,12 @@ def main():
     affected_pool = {**components, **data_stores}
     for name, t in threats.items():
         persona = t.get("threat_persona")
-        if persona not in threat_personas:
+        if persona is not None and persona not in threat_personas:
             flag("ERROR", f"threats.{name}: threat_persona '{persona}' does not exist in threat_personas")
-        for comp in t.get("components_affected", []) or []:
+        for comp in threat_targets(t):
             if comp not in affected_pool:
                 flag("ERROR", f"threats.{name}: components_affected references unknown component/data_store '{comp}'")
-        if not t.get("components_affected"):
+        if not threat_targets(t):
             flag("WARN", f"threats.{name}: components_affected is empty -- cannot trace this threat to a specific architecture element")
         if not t.get("weaknesses"):
             flag("INFO", f"threats.{name}: no CWE weaknesses listed")
@@ -269,7 +275,7 @@ def main():
 
     # --- traceability: does a threat's own text name its affected component? ---
     for name, t in threats.items():
-        affected = t.get("components_affected") or []
+        affected = threat_targets(t)
         if not affected:
             continue
         text = (t.get("description", "") + " " + t.get("event", "")).lower()
@@ -298,7 +304,7 @@ def main():
         persona = threat_personas.get(persona_name)
         if not persona:
             continue
-        affected_tzs = {component_tz[c] for c in (t.get("components_affected") or []) if c in component_tz}
+        affected_tzs = {component_tz[c] for c in threat_targets(t) if c in component_tz}
         boundaries = [tb for tz in affected_tzs for tb in tz_boundaries.get(tz, [])]
         if not boundaries:
             continue

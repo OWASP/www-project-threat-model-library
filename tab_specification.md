@@ -51,6 +51,8 @@ Defines the boundary and criticality of what is being modeled. This is foundatio
   * `non_critical`  
     * business criticality moderate and below \+ internal and no sensitive data  
     * business criticality low and minimal, no sensitive data, can be external
+* `risk_owner_email`: Email address of the person who owns the risks of the system.  
+* `technical_owner_email`: Email address of the person who owns the system technically.
 
 ### `description`
 
@@ -95,6 +97,22 @@ Represents communication between components, actors, and data stores. Data flows
 
 Enables visual system modeling using PlantUML, Mermaid, or similar. Essential for collaboration and reviewing architecture.
 
+## **Inputs**
+
+The following optional top-level lists name the material the threat model was built from.
+
+### **`documents`**
+
+Documents that describe the system, such as design documents or specifications. Each document has a `title` and, optionally, its `topics`, `mime_type` and a `url` where it can be retrieved. The document text itself is not part of the threat model.
+
+### **`repositories`**
+
+Code repositories of the system. Each repository is identified by its `url`.
+
+### **`repo_sections`**
+
+Parts of a repository that the threat model covers, such as a directory of one service in a monorepo. Each section refers to its repository by the repository's `url` and names a `path` in it.
+
 ## **Security Modeling**
 
 ### **`assumptions`**
@@ -115,6 +133,10 @@ Aids in justifying and validating threats. Supports structured persona-based mod
 
 Individual threat events. Each threat references its persona, attack vector (CAPEC), and weakness (CWE). They are the core unit of security concern in the model.
 
+* `target_components` and `target_data_stores`: The components and data stores that the threat targets. They replace `components_affected`, which is deprecated but still valid.  
+* `stride_categories`: The STRIDE categories of the threat.  
+* `ref`: A stable reference to the threat that reports can show, e.g. `T-01`.
+
 ### **`controls`**
 
 Implementations of mitigations tied to specific threats. Helps ensure your model leads to actionable recommendations.
@@ -133,6 +155,9 @@ We chose the term "controls" over alternatives like "mitigations" or "countermea
 * it enables clearer mapping between threat models and control libraries, using controls makes it easier to link threat model outputs to control catalogs like NIST 800-53, OWASP ASVS, or CIS Controls
 
 In short, “control” unifies threat modeling with risk governance and enterprise security frameworks — making threat models more actionable and aligned with business processes.
+
+* `compliance_mappings`: The compliance requirements that the control satisfies, each as a `scheme` (`soc2`, `iso-27001`, `pci-dss` or `asvs`) and a `code`, e.g. `CC6.1`.  
+* `enforce_on_components`, `enforce_on_data_stores` and `enforce_on_data_flows`: The architecture elements where the control is enforced.
 
 ### **`risks`**
 
@@ -217,6 +242,24 @@ Based on the numerical value of the risk score, we define the following risk lev
 | 4         | Major                   | Significant operational disruption; requires substantial resources.    | 1% to 5% of annual revenue.      | Significant damage to reputation; major loss of customer trust.  | Substantial legal issues; fines and regulatory penalties.       |
 | 5         | Severe     | Critical operational impact; operations cease or major losses.         | >5% of annual revenue.           | Severe reputation damage; long-term loss of market position.     | Major legal action; large fines; potential shutdown.            |
 
+
+## **Action Items**
+
+The following optional top-level lists record the work that follows from the threat model.
+
+### **`tasks`**
+
+Work items that implement controls, e.g. tickets in an issue tracker. A task has a `priority` and a `status`, and names the control it implements in `motivated_by_control`.
+
+### **`policies`**
+
+Policies that enforce a set of `controls`, e.g. checks on every code change. A policy has a `status` and can be `blocking`.
+
+### **`pen_tests`**
+
+Penetration tests to run against the system. A penetration test has a `priority`, can require an access level, and can name the component it targets.
+
+The `mitigation-plan` definition is deprecated: no top-level property uses it.
 
 ## **Extensions**
 
