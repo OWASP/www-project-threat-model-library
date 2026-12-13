@@ -420,9 +420,9 @@ required. Library models are unaffected and still round-trip unchanged.
 ### 23. Document upstream primitives for other methods (2026-11-29)
 
 Following Steve Springett's review on PR #57, the README maps business objectives, requirements,
-behaviours, damage scenarios, risk appetites and assessments to the methods that use them (PASTA,
-MAESTRO, OCTAVE Allegro, Trike, ISO/SAE 21434 TARA), so the profile is not limited to STRIDE-style
-analysis. Upstream already allows all of them; documentation only, nothing becomes required.
+behaviours and damage scenarios to the methods that use them (PASTA, MAESTRO, Trike, ISO/SAE
+21434 TARA), so the profile is not limited to STRIDE-style analysis. Upstream already allows all
+of them; documentation only, nothing becomes required.
 
 ### 24. A minimum profile; TML is legacy (2026-11-29)
 
@@ -574,9 +574,8 @@ only; nothing becomes required.
 
 ### 31. Review sessions are not risk assessments (2026-12-13)
 
-Refines decisions 20 and 23. Decision 20 recorded each revision's session as a
-`risks.assessments[]` entry, and decision 23 listed risk appetites and assessments among the
-primitives other methods use. Both are removed from the README.
+Refines decision 20, which recorded each revision's session as a `risks.assessments[]` entry.
+That is removed from the README.
 
 - **Why:** a threat model review is not a risk assessment. `risks.assessments` sits under risks,
   lists the risks it evaluated and cannot reference threats, and requires a `cadence`. A threat
@@ -585,9 +584,8 @@ primitives other methods use. Both are removed from the README.
 - **Instead:** each version is a complete file, so its blueprint `metadata` records who reviewed
   and approved it, and when: `reviewer`, `reviewDate`, `approver`, `approvalDate`. The other
   version conventions of decision 20 are unchanged.
-- **Risk appetites and assessments** are no longer documented. They remain valid upstream
-  CycloneDX; the profile does not forbid them.
-- **No schema change.** No example or library model used either.
+- **Risk assessments** remain valid upstream CycloneDX; the profile does not forbid them.
+- **No schema change.** No example or library model used them.
 
 CycloneDX has no object for a threat model review session; raised with the working group
 (item 13).

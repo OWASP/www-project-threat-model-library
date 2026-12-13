@@ -269,7 +269,7 @@ and need no profile change; record them here so tools converge.
 
 | Primitive | CycloneDX home | Used by |
 |---|---|---|
-| Business objectives | `definitions.businessObjectives`; `threat.relatedBusinessObjectives`, `risk.relatedBusinessObjectives` | PASTA (starts from objectives, measures impact against them), OCTAVE Allegro, Trike |
+| Business objectives | `definitions.businessObjectives`; `threat.relatedBusinessObjectives`, `risk.relatedBusinessObjectives` | PASTA (starts from objectives, measures impact against them), Trike |
 | Requirements and standards | `definitions.requirements`, `definitions.standards`; `blueprint.requirements`, `control.satisfies`, `risk.relatedRequirements` | MAESTRO security and compliance layer; NIST SP 800-53, CSA AICM |
 | Behaviours | `blueprint.behaviors`; `threat.behaviors` | MAESTRO agent layers |
 | Damage scenarios | `risks.damageScenarios`; `threatScenario.damageScenarios`, `risk.relatedDamageScenarios` | ISO/SAE 21434 TARA |
