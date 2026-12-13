@@ -4,7 +4,10 @@ Uses the JSON Schema 2020-12 validator from the `jsonschema` package, which igno
 keywords such as CycloneDX's `meta:enum`, as the standard says. Strict-mode validators reject them.
 
 JSON Schema can't compare two lists, so this script also checks that each threat scenario's
-`affects` stays within the `affects` of the threats it lists (decision 29).
+`affects` stays within the `affects` of the threats it lists (decision 29). It can't follow links
+either, so this script checks that every control addresses at least one threat (through
+`threat.mitigations` or a `mitigates` or `supports` relationship), and that each control in a
+risk's `responses[].controls` addresses at least one of that risk's `relatedThreats` (decision 20).
 
 Usage: python3 scripts/validate_cyclonedx.py [files...]   (default: cyclonedx/*-cyclonedx-2.0.json)
 """
@@ -35,6 +38,38 @@ def scenario_target_errors(bom):
     return errors
 
 
+def control_link_errors(bom):
+    """Every control addresses a threat; a risk's response controls address one of its threats."""
+    if not isinstance(bom, dict):
+        return []
+    addressed = {}  # control refId -> threat refIds it mitigates or supports
+    section = bom.get("threats")
+    for t in section.get("threats", []) if isinstance(section, dict) else []:
+        for c in t.get("mitigations", []) if isinstance(t, dict) else []:
+            addressed.setdefault(c, set()).add(t.get("refId"))
+    for bp in bom.get("blueprints", []):
+        for rel in bp.get("relationships", []) if isinstance(bp, dict) else []:
+            for link in rel.get("custom", []) if isinstance(rel, dict) else []:
+                if isinstance(link, dict) and link.get("type") in ("mitigates", "supports"):
+                    addressed.setdefault(rel.get("ref"), set()).update(link.get("targets", []))
+    errors = []
+    for i, c in enumerate(bom.get("controls", [])):
+        if isinstance(c, dict) and not addressed.get(c.get("refId")):
+            errors.append(f"/controls/{i}: {c.get('refId')!r} addresses no threat (mitigations, mitigates or supports)")
+    section = bom.get("risks")
+    for i, r in enumerate(section.get("risks", []) if isinstance(section, dict) else []):
+        if not isinstance(r, dict):
+            continue
+        threats = r.get("relatedThreats", [])
+        for j, resp in enumerate(r.get("responses", [])):
+            if not isinstance(resp, dict):
+                continue
+            unlinked = [c for c in resp.get("controls", []) if not addressed.get(c, set()) & set(threats)]
+            if unlinked:
+                errors.append(f"/risks/risks/{i}/responses/{j}/controls: {unlinked} address none of the risk's threats {threats}")
+    return errors
+
+
 with open(SCHEMA) as f:
     validator = Draft202012Validator(json.load(f))
 files = sys.argv[1:] or sorted(glob.glob("cyclonedx/*-cyclonedx-2.0.json"))
@@ -44,7 +79,7 @@ for path in files:
         bom = json.load(f)
     errors = sorted(validator.iter_errors(bom), key=lambda e: list(e.absolute_path))
     messages = [f"/{'/'.join(map(str, e.absolute_path))}: {e.message[:300]}" for e in errors]
-    messages += scenario_target_errors(bom)
+    messages += scenario_target_errors(bom) + control_link_errors(bom)
     print(f"{'ok  ' if not messages else 'FAIL'} {path}")
     for m in messages[:20]:
         print(f"      {m}")

@@ -5,6 +5,8 @@ Newest status first, then decisions in the order they were made.
 
 ## Status (2026-11-29)
 
+- **Controls link to threats (2026-12-13):** every control names a threat it addresses, and a
+  risk's response controls link to that risk's threats (decision 20, revised).
 - **Review sessions (2026-12-13):** no longer recorded as risk assessments; each version's review
   goes in the blueprint metadata (decision 31).
 - **Attack feasibility and C/I/A impact (2026-12-13):** documented as optional (decision 30).
@@ -361,14 +363,23 @@ the rename of `bom-ref` to `refId`. The profile, converter and examples now foll
   present, still needs the full inherent rating.
 - **Build:** see decisions 1 and 2.
 
-### 20. Conventions for risk treatment and versions; no threat likelihood (2026-11-29)
+### 20. Conventions for risk treatment and versions; no threat likelihood (2026-11-29, revised 2026-12-13)
 
-From Sammy's review on PR #57. Upstream CycloneDX already has the fields, so this is documentation
-only (README, "Risk treatment" and "Versions of a threat model"); nothing becomes required.
+From Sammy's review on PR #57. Upstream CycloneDX already has the fields (README, "Risk treatment"
+and "Versions of a threat model"). The control links below are required; the rest is
+documentation only.
 
 - **Risk treatment:** a risk's `responses[]` carry the strategy, the controls, priority and owner.
-  Controls may be linked to risks this way without a `mitigates` link to threats. Risk `status` is
-  the upstream lifecycle; acceptance is the `accept` strategy.
+  Risk `status` is the upstream lifecycle; acceptance is the `accept` strategy.
+- **Controls link to threats (revised 2026-12-13):** every control names at least one threat it
+  addresses, directly (`threat.mitigations`, the `mitigates` relationship) or as a supporting
+  control (`supports`, decision 26). A control in a risk's `responses[].controls` must also link
+  to at least one of that risk's `relatedThreats`. A risk can aggregate several threats, so the
+  response alone doesn't say which one a control addresses; the threat link keeps that
+  granularity. The library format already requires it (`control.threats`). JSON Schema can't
+  follow these links, so `scripts/validate_cyclonedx.py` checks them. All three examples and all
+  six library models pass. Like decision 29, this rejects valid CycloneDX. Until 2026-12-13 this
+  decision said a control could be linked to a risk without a `mitigates` link to threats.
 - **Versions:** stable `serialNumber`, incrementing `version`, a BOM-Link to the previous version,
   and one `risks.assessments[]` entry per revision.
 - **No threat-level likelihood:** likelihood depends on business context (exposure, controls in

@@ -37,13 +37,15 @@ The profile is upstream CycloneDX 2.0 plus what every good threat model needs, a
   supplier or a cloud provider are sources too;
 - threats that name at least one modelled element they can affect (`affects`): see
   [Where a threat sits](#where-a-threat-sits);
-- controls, each with a status.
+- controls, each with a status, and each linked to at least one threat it addresses
+  (`threat.mitigations`, or a `supports` relationship for a supporting control); a control in a
+  risk's responses links to at least one of that risk's threats (decision 20).
 
 Everything else is optional and follows upstream CycloneDX as is: refIds, scope, data stores and
 data sets, flow encryption, weakness references, zone types, risks and damage scenarios. JSON
 Schema can't check that a reference resolves or that each threat has exactly one scenario.
 `scripts/validate_cyclonedx.py` also checks that each scenario's `affects` stays within its
-threats' `affects`.
+threats' `affects`, and the control links above.
 
 **refIds.** Any refId CycloneDX accepts is valid. We recommend the style of the CycloneDX 2.0
 examples: lowercase `<kind>-<name>`, such as `zone-internal`, `asset-local-ide`, `threat-t01`.
@@ -207,7 +209,7 @@ Record what was decided about a risk on the risk's responses, not on the threat.
 | What | CycloneDX field |
 |---|---|
 | Treatment (mitigate, accept, transfer, avoid) | `responses[].strategy`: `reduce`, `accept`, `share`, `avoid` |
-| Controls chosen for the risk | `responses[].controls` (refIds of controls); a control does not need a `mitigates` link as well |
+| Controls chosen for the risk | `responses[].controls` (refIds of controls); each must also link to at least one of the risk's `relatedThreats` (`mitigates` or `supports`), because a risk can aggregate several threats (decision 20) |
 | Priority, owner, due date of the treatment | `responses[].priority`, `.owner`, `.targetDate` |
 | Where the risk is in the process | `risks[].status`: `identified`, `assessed`, `treated`, `monitored`, `retired` (acceptance is a `strategy`, not a status) |
 | Who owns the risk | `risks[].owner` |
