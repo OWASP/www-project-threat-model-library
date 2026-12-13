@@ -745,6 +745,10 @@
             "symbolic_name": "insider-exfiltrate-secrets-via-kubectl",
             "title": "Insider exfiltrates secrets and configuration via kubectl (pod exec / file copy)",
             "description": "A developer or platform engineer with kubectl access execs into Vault pods or mounts pod volumes to read Raft storage files and configuration, allowing exfiltration of encrypted state and metadata which can be used for offline attacks or tampering.",
+            "components_affected": [
+                "vault-ha-statefulset",
+                "vault-raft-storage"
+            ],
             "threat_persona": "darius",
             "event": "unauthorized data exfiltration / tampering",
             "sources": [
@@ -775,6 +779,10 @@
             "symbolic_name": "insider-read-tamper-audit-logs",
             "title": "Insider reads or tampers with audit logs",
             "description": "An actor with cluster access directly reads Vault audit files or streams pod logs (kubectl logs). They can exfiltrate sensitive audit trails, or delete/modify logs to remove traces of malicious activity.",
+            "components_affected": [
+                "vault-audit-devices",
+                "vault-audit-logs"
+            ],
             "threat_persona": "darius",
             "event": "information disclosure / evidence tampering",
             "sources": [
@@ -797,6 +805,10 @@
             "symbolic_name": "rogue-platform-tamper-ha-config",
             "title": "Rogue platform engineer tampers with Vault deployment to cause DoS or capture secrets",
             "description": "A platform engineer modifies StatefulSet, Service, or network rules (or injects sidecars) to disrupt Vault availability (DoS), redirect traffic to a malicious endpoint, or capture secrets in transit.",
+            "components_affected": [
+                "vault-ha-statefulset",
+                "k8s-service-vault-internal"
+            ],
             "threat_persona": "sofia",
             "event": "denial of service / credential capture / traffic interception",
             "sources": [
@@ -823,6 +835,10 @@
             "symbolic_name": "compromised-workload-abuse-auth",
             "title": "Compromised workload abuses auth (Kubernetes/AppRole/IAM) to exfiltrate secrets and access various services with these secrets",
             "description": "A compromised application or CI job uses stolen credentials, stolen service account tokens, or abused auth bindings to obtain Vault tokens, then reads secrets or requests dynamic credentials beyond its intended scope.",
+            "components_affected": [
+                "vault-auth-methods",
+                "vault-secret-engines"
+            ],
             "threat_persona": "li-wei",
             "event": "unauthorized secret access",
             "sources": [
@@ -853,6 +869,10 @@
             "symbolic_name": "exposed-raft-port-remote-attack",
             "title": "Exposed Raft/consensus ports allow remote access to storage",
             "description": "If Raft ports (8201) or the pod network are exposed outside the cluster/VPC, an attacker could discover services, attempt to join/replicate, extract data, or cause cluster instability.",
+            "components_affected": [
+                "vault-raft-storage",
+                "vault-ha-statefulset"
+            ],
             "threat_persona": "li-wei",
             "event": "confidentiality breach / data exfiltration / cluster compromise",
             "sources": [
@@ -875,6 +895,9 @@
             "symbolic_name": "lb-tls-mitm-or-termination-misconfig",
             "title": "TLS termination/misconfiguration at Load Balancer leads to MITM or credential leak",
             "description": "If the AWS Load Balancer is misconfigured (terminates TLS without re-encrypting, or uses an untrusted certificate), an attacker or compromised LB control plane could intercept or tamper with Vault API traffic.",
+            "components_affected": [
+                "aws-lb"
+            ],
             "threat_persona": "alejandra",
             "event": "man-in-the-middle / data interception",
             "sources": [
@@ -897,6 +920,11 @@
             "symbolic_name": "vault-availability-failure",
             "title": "Loss of availability of secret material due to failure",
             "description": "Failures in cluster nodes, Raft replication, or storage can cause Vault to become unavailable, preventing applications from retrieving secrets or performing cryptographic operations.",
+            "components_affected": [
+                "vault-ha-statefulset",
+                "vault-raft-storage",
+                "vault-auto-unseal"
+            ],
             "threat_persona": "sofia",
             "event": "denial of service / loss of availability",
             "sources": [
@@ -923,6 +951,10 @@
             "symbolic_name": "misconfigured-policies-excess-privilege",
             "title": "Over-permissive Vault policies allow lateral movement or secret theft",
             "description": "Misconfigured Vault policies or overly-broad role bindings grant principals capabilities they don't need (e.g., wildcard admin policies), enabling actors to list/read secrets or create tokens for escalation.",
+            "components_affected": [
+                "vault-auth-methods",
+                "vault-secret-engines"
+            ],
             "threat_persona": "giovanni",
             "event": "unauthorized access / privilege escalation",
             "sources": [

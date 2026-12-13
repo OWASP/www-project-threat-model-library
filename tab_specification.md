@@ -8,6 +8,8 @@ tags: example-tag
 
 # **OWASP Threat Model Library Schema Specification**
 
+> **Legacy format.** This page describes `threat-model.schema.json`, the legacy library format. New threat models should use the CycloneDX 2.0 TM-BOM profile in [`cyclonedx/`](https://github.com/OWASP/www-project-threat-model-library/tree/main/cyclonedx); the legacy format is deprecated once the existing models are migrated.
+
 This specification explains each major element defined in the OWASP Threat Model Library JSON Schema. It is designed to help understand the purpose and relationships of various schema components.
 
 ## **Document Metadata**
