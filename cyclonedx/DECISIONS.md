@@ -5,6 +5,7 @@ Newest status first, then decisions in the order they were made.
 
 ## Status (2026-11-29)
 
+- **Attack feasibility and C/I/A impact (2026-12-13):** documented as optional (decision 30).
 - **Threat targets required (2026-12-13):** `threat.affects` is required (decision 29). Husky AI
   and HashiCorp Vault had no targets on their 17 threats; targets were added for the model owners
   to review.
@@ -527,6 +528,36 @@ element.
 
 This is the first rule since decision 24 that rejects valid CycloneDX. It is kept because
 traceability to the system model is what makes a threat model a threat model.
+
+### 30. Optional attack feasibility and C/I/A impact (2026-12-13)
+
+Prompted by Dimitar's points 3 and 5 (Sammy by Codific) and Steve Springett's comment on PR #57.
+Dimitar asked for a rating per threat and for separate confidentiality, integrity and availability
+(C/I/A) impact. Steve noted that upstream puts likelihood on the threat scenario. Documentation
+only; nothing becomes required.
+
+- **Refines decision 20, doesn't reverse it:** the likelihood that a threat harms this
+  organisation stays on the risk, paired with impact. Feasibility is a property of the attack,
+  and upstream itself describes the scenario's likelihood as "in attack terms its feasibility". So
+  `threatScenario.likelihood` is documented as optional attack feasibility: how hard the attack
+  is, independent of business context. `threatScenario.exploitability` (complexity, skill
+  required, automatable) may record the detail behind it.
+- **Three ways to rate, side by side:**
+
+  | Rating | What it says | Where |
+  |---|---|---|
+  | Severity | The threat by its nature (decision 21) | threat property `severity` |
+  | Feasibility | How hard the attack is | `threatScenario.likelihood` |
+  | Likelihood with impact | Harm to this organisation, in context | the risk |
+
+- **C/I/A impact:** optional damage scenario impacts, one `impacts[]` entry per attribute, each
+  with its own `level` and `riskAttributes` set to `["confidentiality"]`, `["integrity"]` or
+  `["availability"]`. Any subset, or none. Not `categories`: upstream's `impactCategory` says the
+  security attributes compromised are risk attributes, not impact categories. Not
+  `impact.factors`: a factor has no `level`.
+- **No schema change:** both validate against the current bundle.
+- **Legacy format:** converting back to the library format still refuses these, as with any
+  CycloneDX-only data (decision 24).
 
 ## Raised with the CycloneDX working group
 

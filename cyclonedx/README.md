@@ -212,10 +212,53 @@ Record what was decided about a risk on the risk's responses, not on the threat.
 | Where the risk is in the process | `risks[].status`: `identified`, `assessed`, `treated`, `monitored`, `retired` (acceptance is a `strategy`, not a status) |
 | Who owns the risk | `risks[].owner` |
 
-Likelihood belongs to the risk, paired with impact for a given business context
-(`inherentRisk`, `residualRisk`, `targetRisk`). It is not a property of the threat, so the profile
-does not document `threatScenario.likelihood` (see decision 20). For a per-threat rating, use
-the `severity` property (decision 21).
+The likelihood that a threat harms this organisation belongs to the risk, paired with impact for a
+given business context (`inherentRisk`, `residualRisk`, `targetRisk`). A threat scenario may carry
+an optional attack feasibility in `threatScenario.likelihood`: how hard the attack is, whatever
+the business (decision 30). For a rating of the threat by its nature, use the `severity` property
+(decision 21).
+
+### Attack feasibility and C/I/A impact
+
+Both are optional (decision 30).
+
+| What | CycloneDX field | Required |
+|---|---|---|
+| Attack feasibility | `threatScenario.likelihood.level` (`very-low` … `certain`), with an optional `rationale` | No |
+| Detail behind the feasibility | `threatScenario.exploitability`: `complexity`, `skillRequired`, `automatable` | No |
+| Confidentiality, integrity or availability impact | `risks.damageScenarios[].impacts[]`: one entry per attribute, with `level` (`negligible` … `catastrophic`) and `riskAttributes` | No; any subset may be rated |
+| The link from a scenario to its damage | `threatScenario.damageScenarios` | No |
+
+```json
+{
+  "threats": {
+    "threatScenarios": [{
+      "refId": "ts-credential-stuffing",
+      "name": "Credential stuffing",
+      "event": "Automated login attempts with leaked credentials",
+      "threats": ["threat-credential-stuffing"],
+      "threatProfile": "tp-external-attacker",
+      "likelihood": { "level": "high", "rationale": "Public login API; credential lists are freely available" },
+      "damageScenarios": ["ds-account-takeover"]
+    }]
+  },
+  "risks": {
+    "damageScenarios": [{
+      "refId": "ds-account-takeover",
+      "name": "Customer accounts taken over",
+      "impacts": [
+        { "level": "major", "riskAttributes": ["confidentiality"] },
+        { "level": "moderate", "riskAttributes": ["integrity"] },
+        { "level": "low", "riskAttributes": ["availability"] }
+      ]
+    }]
+  }
+}
+```
+
+C/I/A are risk attributes in CycloneDX, not impact categories, so use `riskAttributes`, not
+`categories`. `threatScenario.riskAttributes` may also record which attributes a scenario
+compromises.
 
 ### Methods beyond STRIDE
 
